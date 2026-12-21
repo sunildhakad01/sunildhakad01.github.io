@@ -209,20 +209,6 @@ export const experience: Experience[] = [
     source: 'Earlier site; brief',
     pending: ['when'],
   },
-  {
-    role: 'Data Analytics Intern',
-    org: 'iStudio',
-    text: 'Details to add from the resume.',
-    verify: 'confirm',
-    source: 'Brief ("to verify")',
-  },
-  {
-    role: 'Research / technical intern',
-    org: 'NIT Calicut',
-    text: 'Details to add from the resume.',
-    verify: 'confirm',
-    source: 'Brief ("to verify")',
-  },
 ];
 
 /* ------------------------------------------------------------------ leadership */

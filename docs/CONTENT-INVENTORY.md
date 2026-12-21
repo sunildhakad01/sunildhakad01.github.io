@@ -166,3 +166,4 @@ No retouching beyond cropping. The source photo is 720 px wide, so the hero is c
 - Hindi Samiti, Head of Content & Editing: **2 years**.
 - Finance Club, Editorial & Research Head: **1 year**.
 - Location: **Gwalior, Madhya Pradesh, India** (Sunil, 21 Dec 2026).
+- iStudio and NIT Calicut internships: **removed** at Sunil’s request (21 Dec 2026).
