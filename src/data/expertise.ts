@@ -9,7 +9,7 @@ import { projectHref } from '../lib/site';
 export const targets = [
   ...curated.map((p) => ({ id: p.id, title: p.title, kicker: p.domain, href: projectHref(p) })),
   { id: 'papers', title: 'IEEE papers', kicker: 'Research · energy systems', href: '/research/' },
-  { id: 'nptel', title: 'NPTEL courses', kicker: 'Analytics · IIT Madras, IIT Roorkee', href: '/journey/#certifications' },
+  { id: 'certs', title: 'Certifications', kicker: 'NPTEL (IIT Kharagpur, Madras, Roorkee) · OpenCV', href: '/journey/#certifications' },
   { id: 'samiti', title: 'Hindi Samiti', kicker: 'Editorial leadership', href: '/journey/#leadership' },
 ];
 
@@ -17,7 +17,8 @@ export const atlas: { skill: string; group: string; targets: string[] }[] = [
   { skill: 'Python', group: 'AI & machine learning', targets: ['image-captioning', 'seva-setu', 'dhakad-trading', 'medivault'] },
   { skill: 'PyTorch', group: 'AI & machine learning', targets: ['image-captioning'] },
   { skill: 'Deep learning (CNN / RNN)', group: 'AI & machine learning', targets: ['image-captioning'] },
-  { skill: 'Computer vision', group: 'AI & machine learning', targets: ['image-captioning'] },
+  { skill: 'Computer vision · OpenCV', group: 'AI & machine learning', targets: ['image-captioning', 'certs'] },
+  { skill: 'NLP (deep learning)', group: 'AI & machine learning', targets: ['image-captioning', 'certs'] },
   { skill: 'Model evaluation', group: 'AI & machine learning', targets: ['image-captioning', 'medivault', 'seva-setu'] },
   { skill: 'Feature selection', group: 'AI & machine learning', targets: ['papers'] },
 
@@ -30,8 +31,9 @@ export const atlas: { skill: string; group: string; targets: string[] }[] = [
 
   { skill: 'pandas / NumPy', group: 'Data science & analytics', targets: ['dhakad-trading', 'image-captioning'] },
   { skill: 'Time-series & backtesting', group: 'Data science & analytics', targets: ['dhakad-trading'] },
-  { skill: 'R', group: 'Data science & analytics', targets: ['nptel'] },
-  { skill: 'Business intelligence', group: 'Data science & analytics', targets: ['nptel'] },
+  { skill: 'R', group: 'Data science & analytics', targets: ['certs'] },
+  { skill: 'Business intelligence', group: 'Data science & analytics', targets: ['certs'] },
+  { skill: 'AI for economics', group: 'Data science & analytics', targets: ['certs'] },
   { skill: 'Data visualisation', group: 'Data science & analytics', targets: ['stockgyan', 'dhakad-trading'] },
 
   { skill: 'TypeScript / Node.js', group: 'Software engineering', targets: ['medivault'] },

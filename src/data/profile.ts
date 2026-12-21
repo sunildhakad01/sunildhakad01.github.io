@@ -36,7 +36,7 @@ export const profile = {
 export const about = [
   "I finished school at Kautilya Education Academy in Shajapur before coming to Gwalior for a B.Tech in Artificial Intelligence & Data Science at MITS-DU, on a Reliance Foundation scholarship.",
   "Most of my time goes into building AI systems — retrieval-augmented assistants, agents that use tools through MCP, deep-learning models — and into the less glamorous part: deciding in advance what would count as working, then measuring it on data the system was not tuned on.",
-  "My research runs on the same habit. I have co-authored two IEEE conference papers on energy systems — fault detection in microgrids and vehicle-to-grid scheduling.",
+  "My research runs on the same habit. I have co-authored two IEEE conference papers on energy systems — fault detection in microgrids and vehicle-to-grid scheduling — and have a conference paper and a book chapter on secure, consent-aware healthcare AI accepted for publication.",
   "Writing is the other half of the work. I edit and plan content for the university’s Hindi literary society, and I try to write case studies the way I would want to read them: the number, the threshold, and the file it came from.",
-  "I also follow the Indian markets closely. The tools I have built there are mostly about not fooling myself — out-of-sample tests, costs included, and an answer of “no trade” when the evidence is thin.",
+  "I also follow the Indian markets closely, and lead editorial and research work for the university’s Finance Club. The tools I have built there are mostly about not fooling myself — out-of-sample tests, costs included, and an answer of “no trade” when the evidence is thin.",
 ];

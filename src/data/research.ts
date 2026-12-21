@@ -44,27 +44,25 @@ export const publications: Publication[] = [
     position: 'Co-author',
     kind: 'conference',
   },
-  // From Sunil's brief (citing his resume). Not in ORCID or any public index reachable here:
-  // hidden in production until status, authors and link are confirmed.
+  // Accepted, not yet published (confirmed by Sunil, 21 Dec 2026). Not in ORCID yet, so no DOI.
+  // Add authors and DOI once the proceedings / book are out, then set status: 'published'.
   {
     title: 'Consent-Gated Retrieval for Clinical RAG: Version-Aware Authorization and Revocation on Permissioned Blockchain',
-    authors: 'Sunil Dhakad, et al. (author list to confirm)',
     venue: 'ICADCML 2027',
     year: 2027,
     status: 'accepted',
     domain: 'Retrieval-augmented generation · Access control · Healthcare',
-    source: 'Resume (per brief)',
-    verify: 'confirm',
+    source: 'Sunil (brief, confirmed 21 Dec 2026)',
+    verify: 'stated',
     kind: 'conference',
   },
   {
     title: 'MediVault: A Cyber-Resilient Blockchain and AI Framework for Secure Healthcare IoT and Digital Twin Ecosystems',
-    authors: 'Sunil Dhakad, et al. (author list to confirm)',
-    venue: 'Book chapter, CRC Press / Taylor & Francis (book title to confirm)',
-    status: 'unknown',
+    venue: 'CRC Press / Taylor & Francis',
+    status: 'accepted',
     domain: 'Healthcare IoT · Security · AI',
-    source: 'Resume (per brief)',
-    verify: 'confirm',
+    source: 'Sunil (brief, confirmed 21 Dec 2026)',
+    verify: 'stated',
     position: 'First author',
     kind: 'chapter',
   },
@@ -81,8 +79,8 @@ export const researchAreas = [
     text: 'An IoT vehicle-to-grid architecture whose scheduling accounts for battery degradation and keeps working through intermittent connectivity (IEEE RESEM 2026).',
   },
   {
-    title: 'Healthcare data governance',
-    text: 'Consent that is enforced at the record level, audit that can be verified, and AI that only sees what a clinician may see.',
+    title: 'Consent-aware clinical retrieval',
+    text: 'Retrieval-augmented generation that respects record-level consent and its revocation (accepted at ICADCML 2027), and secure healthcare IoT (book chapter, CRC Press).',
   },
 ];
 

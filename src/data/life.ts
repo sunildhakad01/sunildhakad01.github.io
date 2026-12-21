@@ -32,9 +32,9 @@ export const education: Education[] = [
     place: 'Shajapur',
     board: 'CBSE',
     score: '95%',
+    when: '2021',
     verify: 'stated',
-    source: 'Brief (from resume)',
-    pending: ['when'],
+    source: 'Confirmed by Sunil, 21 Dec 2026',
   },
   {
     stage: 'Class XII',
@@ -56,8 +56,8 @@ export const education: Education[] = [
     when: '2023 – 2027',
     score: 'CGPA 7.8 / 10',
     verify: 'stated',
-    source: 'Brief (from resume)',
-    pending: ['score', 'coursework'],
+    source: 'Confirmed by Sunil, 21 Dec 2026',
+    pending: ['coursework'],
   },
 ];
 
@@ -74,7 +74,7 @@ export interface Recognition extends Base {
   org?: string;
   when?: string;
   text: string;
-  weight: 'major' | 'minor';
+  weight: 'major' | 'hackathon';
   href?: string;
 }
 
@@ -98,22 +98,11 @@ export const recognition: Recognition[] = [
     source: 'Brief',
     pending: ['designation'],
   },
-  {
-    title: 'AIFEST, Chandigarh University',
-    when: undefined,
-    text: 'MediVault placed among the top 30 of more than 500 teams.',
-    weight: 'minor',
-    verify: 'stated',
-    source: 'Brief (from resumes)',
-    pending: ['when'],
-  },
-  {
-    title: 'WitchHunt AI Hackathon',
-    text: 'Finalist (event details and any ranking to confirm).',
-    weight: 'minor',
-    verify: 'confirm',
-    source: 'Brief',
-  },
+  // Hackathons and challenges: names and outcomes as given by Sunil, 21 Dec 2026. No ranks or team counts.
+  { title: 'Health in Pixels, AIFEST', org: 'Chandigarh University', text: 'Finalist', weight: 'hackathon', verify: 'stated', source: 'Sunil, 21 Dec 2026' },
+  { title: 'WitchHunt AI Hackathon', text: 'Finalist', weight: 'hackathon', verify: 'stated', source: 'Sunil, 21 Dec 2026' },
+  { title: 'Lam Research Challenge', org: 'IISc Bangalore', text: 'Participant', weight: 'hackathon', verify: 'stated', source: 'Sunil, 21 Dec 2026' },
+  { title: 'Blockchain India Challenge', text: 'Participant', weight: 'hackathon', verify: 'stated', source: 'Sunil, 21 Dec 2026' },
 ];
 
 /* ------------------------------------------------------------------ certifications */
@@ -121,14 +110,47 @@ export interface Certification extends Base {
   title: string;
   issuer: string;
   via: string;
-  length: string;
+  length?: string;
   when?: string;
   result?: string;
   learned?: string[];
   href?: string;
 }
 
+/**
+ * Newest first. Details read from the certificates Sunil supplied (21 Dec 2026) where marked;
+ * roll numbers, certificate IDs and serial numbers are deliberately not published.
+ */
 export const certifications: Certification[] = [
+  {
+    title: 'Deep Learning for Natural Language Processing',
+    issuer: 'IIT Kharagpur',
+    via: 'NPTEL',
+    length: '12 weeks',
+    when: 'Jul – Oct 2026',
+    result: 'Elite · 63%',
+    verify: 'verified',
+    source: 'Certificate',
+  },
+  {
+    title: 'Artificial Intelligence for Economics',
+    issuer: 'IIT Kharagpur',
+    via: 'NPTEL',
+    length: '8 weeks',
+    when: 'Jul – Sep 2026',
+    result: 'Elite · 60%',
+    verify: 'verified',
+    source: 'Certificate',
+  },
+  {
+    title: 'OpenCV Bootcamp',
+    issuer: 'OpenCV University',
+    via: 'OpenCV University',
+    when: 'Mar 2026',
+    result: 'Certificate of Excellence · grade 100%',
+    verify: 'verified',
+    source: 'Certificate',
+  },
   {
     title: 'Business Intelligence & Analytics',
     issuer: 'IIT Madras',
@@ -154,10 +176,18 @@ export const certifications: Certification[] = [
     title: 'Aspire Leaders Program — certificate of completion',
     issuer: 'Aspire Institute',
     via: 'Aspire Leaders Program',
-    length: 'Programme',
     when: '2025',
     verify: 'stated',
     source: 'Brief',
+  },
+  {
+    title: 'Blockchain Technology and its Applications — workshop',
+    issuer: 'Centre for Artificial Intelligence, MITS-DU',
+    via: 'In-house workshop',
+    when: 'Feb 2025',
+    result: 'Certificate of participation',
+    verify: 'verified',
+    source: 'Certificate',
   },
 ];
 
@@ -214,27 +244,33 @@ export const leadership: Leadership[] = [
     orgNative: 'हिन्दी समिति',
     text: 'Editorial lead for the university’s Hindi literary society.',
     did: ['Editorial direction and content strategy', 'Writing, reviewing and editing the society’s material', 'Leading the content team to deadlines', 'Event communication across teams'],
-    events: ['Tulsi Mahotsav', 'Sham-e-Ulfat', 'MITS Chaupal'],
+    events: ['Tulsi Mahotsav', 'Debate competitions', 'Sham-e-Ulfat', 'MITS Chaupal'],
     verify: 'stated',
-    source: 'Brief',
-    pending: ['when', 'events'],
+    source: 'Brief; events confirmed by Sunil, 21 Dec 2026',
   },
   {
-    role: 'Content & editing (designation to confirm)',
+    role: 'Editorial & Research Head',
     org: 'Finance Club, MITS-DU',
-    text: 'Content for the club’s financial-literacy work.',
-    did: ['Financial-literacy content', 'Workshop and event planning', 'Market-analysis discussions'],
-    events: ['StockGro virtual trading initiative and expert sessions'],
-    verify: 'confirm',
-    source: 'Brief',
+    text: 'Leads the club’s editorial and research work.',
+    did: ['Editorial direction for the club’s content', 'Research behind market-analysis sessions', 'Financial-literacy material for students'],
+    verify: 'stated',
+    source: 'Sunil, 21 Dec 2026',
   },
   {
-    role: 'Participant',
-    org: 'Yuva Sangam',
-    text: 'Details to confirm.',
+    role: 'Delegate',
+    org: 'Yuva Sangam, Phase 5',
+    text: 'Selected as a delegate.',
     did: [],
-    verify: 'confirm',
-    source: 'Brief ("verify")',
+    verify: 'stated',
+    source: 'Sunil, 21 Dec 2026',
+  },
+  {
+    role: 'Reached the state level',
+    org: 'Viksit Bharat Young Leaders Dialogue',
+    text: 'Progressed to the state round.',
+    did: [],
+    verify: 'stated',
+    source: 'Sunil, 21 Dec 2026',
   },
   {
     role: 'Participant',
@@ -242,23 +278,15 @@ export const leadership: Leadership[] = [
     text: 'Details to confirm.',
     did: [],
     verify: 'confirm',
-    source: 'Brief ("verify")',
-  },
-  {
-    role: 'Participant',
-    org: 'Viksit Bharat Young Leaders Dialogue',
-    text: 'Details to confirm.',
-    did: [],
-    verify: 'confirm',
-    source: 'Brief ("verify")',
+    source: 'Brief ("verify"); not yet confirmed',
   },
   {
     role: 'Head Boy',
     org: 'Kautilya Education Academy, Shajapur',
-    text: 'School leadership (years to confirm).',
+    text: 'School leadership.',
     did: [],
-    verify: 'confirm',
-    source: 'Brief ("verify")',
+    verify: 'stated',
+    source: 'Sunil, 21 Dec 2026',
   },
 ];
 
@@ -268,7 +296,7 @@ export const writing = {
   samples: [] as { title: string; lang: 'en' | 'hi'; kind: string; href?: string; when?: string }[],
   crafts: [
     { title: 'Technical writing', text: 'Case studies, evaluation reports and READMEs that state the threshold before the result.', evidence: '/work/seva-setu/' },
-    { title: 'Research writing', text: 'Co-authored two IEEE conference papers on energy systems.', evidence: '/research/' },
+    { title: 'Research writing', text: 'Two IEEE conference papers published, plus a conference paper and a book chapter accepted.', evidence: '/research/' },
     { title: 'Editorial work in Hindi', text: 'Editing and content direction for the university’s Hindi literary society.', evidence: '/journey/#leadership' },
     { title: 'Explaining complex ideas', text: 'Plain-language explanations are a design requirement in my AI work, not an afterthought.', evidence: '/work/medivault/' },
   ],
@@ -303,9 +331,9 @@ export const executionExamples = [
   {
     title: 'Hindi Samiti events',
     plan: 'Content planning, review cycles and deadlines for the society’s events.',
-    outcome: 'Event details to confirm.',
+    outcome: 'Tulsi Mahotsav, debate competitions, Sham-e-Ulfat and MITS Chaupal.',
     href: '/journey/#leadership',
-    verify: 'confirm' as Verify,
+    verify: 'stated' as Verify,
   },
 ];
 
@@ -315,7 +343,7 @@ export const markets = {
   principles: [
     { title: 'Out-of-sample or it didn’t happen', text: 'Dhakad Pro Trading reports only walk-forward, out-of-sample statistics, after slippage, brokerage and STT.' },
     { title: 'Abstain when unsure', text: 'A signal needs at least 60% of the modules that could vote to agree; otherwise the answer is NO_TRADE.' },
-    { title: 'Label the prototype', text: 'StockGyan’s forecasts are simulated in the current code, and the site says so.' },
+    { title: 'Costs are part of the signal', text: 'Slippage, brokerage and STT are charged in every backtest, so a strategy that only works for free does not pass.' },
   ],
 };
 

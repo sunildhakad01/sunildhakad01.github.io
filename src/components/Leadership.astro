@@ -28,7 +28,7 @@ const other = list.filter((l) => l.did.length === 0);
     </div>
     {other.length > 0 && (
       <ul class="other">
-        {other.map((l) => <li class:list={[{ pending: SHOW_PENDING && l.verify === 'confirm' }]}><strong>{l.org}</strong> — {l.role}. {l.text}{SHOW_PENDING && l.verify === 'confirm' && <span class="pending-tag">to confirm</span>}</li>)}
+        {other.map((l) => <li class:list={[{ pending: SHOW_PENDING && l.verify === 'confirm' }]}><strong>{l.role}</strong> · {l.org}{SHOW_PENDING && l.verify === 'confirm' && <span class="pending-tag">to confirm</span>}</li>)}
       </ul>
     )}
   </div>

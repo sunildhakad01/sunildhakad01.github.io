@@ -66,7 +66,8 @@ export interface Project {
 
 export interface Publication {
   title: string;
-  authors: string;
+  /** Full author list in printed order; omit when not yet known. */
+  authors?: string;
   venue: string;
   /** Omit when not known — never guess. */
   year?: number;

@@ -13,7 +13,7 @@ const cats = (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => curated.
     <header class="head">
       <p class="label"><a href="/">Home</a> / Work</p>
       <h1>Project archive</h1>
-      <p class="lede">Curated rather than complete: every public repository was scored, and only work with a substantial, checkable implementation is here. Prototypes are labelled as prototypes.</p>
+      <p class="lede">Selected projects across AI, data science, software engineering, healthcare and finance. Filter by area; open a case study for the full write-up.</p>
     </header>
 
     <div class="filters no-print" role="group" aria-label="Filter projects by area">
@@ -24,10 +24,6 @@ const cats = (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => curated.
 
     <div class="grid">{curated.map((p) => <ProjectCard p={p} headingLevel="h2" />)}</div>
 
-    <aside class="note">
-      <h2 class="label">Not listed, on purpose</h2>
-      <p>Template repositories, empty repositories and early experiments are left out. AI-Vaidya is part of MediVault and is covered in its case study rather than as a separate project.</p>
-    </aside>
   </div>
 </Base>
 
@@ -64,6 +60,4 @@ const cats = (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => curated.
   @media (min-width: 46rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 72rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .grid > :global([hidden]) { display: none; }
-  .note { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 60ch; color: var(--ink-2); font-size: 0.9375rem; }
-  .note h2 { margin-bottom: 0.5rem; }
 </style>

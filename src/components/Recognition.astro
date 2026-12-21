@@ -3,7 +3,7 @@ import { recognition, certifications } from '../data/life';
 import { shown, isPending, fieldShown, SHOW_PENDING } from '../lib/verify';
 const recs = shown(recognition);
 const major = recs.filter((r) => r.weight === 'major');
-const minor = recs.filter((r) => r.weight === 'minor');
+const hacks = recs.filter((r) => r.weight === 'hackathon');
 const certs = shown(certifications);
 ---
 
@@ -23,16 +23,19 @@ const certs = shown(certifications);
         </article>
       ))}
     </div>
-    {minor.length > 0 && (
-      <ul class="minor">
-        {minor.map((r) => (
-          <li class:list={[{ pending: SHOW_PENDING && r.verify === 'confirm' }]}>
-            <strong>{r.title}</strong>{fieldShown(r, 'when') && r.when && <span> · {r.when}</span>} — {r.text}
-            {isPending(r, 'when') && <span class="pending-tag">year to add</span>}
-            {SHOW_PENDING && r.verify === 'confirm' && <span class="pending-tag">to confirm</span>}
-          </li>
-        ))}
-      </ul>
+    {hacks.length > 0 && (
+      <div class="hacks">
+        <h3 class="label">Hackathons & challenges</h3>
+        <ul>
+          {hacks.map((r) => (
+            <li class:list={[{ pending: SHOW_PENDING && r.verify === 'confirm' }]}>
+              <span class="hn">{r.title}</span>
+              {r.org && <span class="ho">{r.org}</span>}
+              <span class:list={['hr', { fin: r.text === 'Finalist' }]}>{r.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     )}
   </div>
 </section>
@@ -54,7 +57,7 @@ const certs = shown(certifications);
             <span class="chev" aria-hidden="true"></span>
           </summary>
           <dl>
-            <div><dt>Length</dt><dd>{c.length}</dd></div>
+            {c.length && <div><dt>Length</dt><dd>{c.length}</dd></div>}
             {c.when && fieldShown(c, 'when') && <div><dt>Completed</dt><dd>{c.when}{isPending(c, 'when') && <span class="pending-tag">confirm against certificate</span>}</dd></div>}
             {c.result && <div><dt>Result</dt><dd>{c.result}</dd></div>}
             {c.href && <div><dt>Verify</dt><dd><a href={c.href}>Credential</a></dd></div>}
@@ -75,10 +78,15 @@ const certs = shown(certifications);
   .major h3 { font-size: var(--step-2); margin-bottom: 0.35rem; max-width: 20ch; }
   .org { font-size: 0.875rem; color: var(--ink-3); margin-bottom: 0.75rem; }
   .major p:last-child { color: var(--ink-2); margin: 0; }
-  .minor { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.75rem; }
-  .minor li { padding-left: 1.25rem; position: relative; color: var(--ink-2); }
-  .minor li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.6rem; height: 1px; background: var(--accent); }
-  .minor strong { color: var(--ink); }
+  .hacks { margin-top: 2.5rem; }
+  .hacks h3 { margin-bottom: 0.75rem; }
+  .hacks ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+  @media (min-width: 52rem) { .hacks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; } }
+  .hacks li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .hn { font: 400 var(--step-1) var(--font-display); }
+  .ho { font-size: 0.875rem; color: var(--ink-3); }
+  .hr { margin-left: auto; font: 600 0.6875rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .hr.fin { color: var(--accent); }
 
   .certs { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
   details { border-bottom: 1px solid var(--line); }

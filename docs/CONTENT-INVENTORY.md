@@ -130,3 +130,32 @@ Send a project, course or certificate for any of these and they go back in.
 | `src/assets/headshot.jpg` | Passport-style photo, 390×480 | Recruiter view | Border trimmed; EXIF stripped; 96/192 px |
 
 No retouching beyond cropping. The source photo is 720 px wide, so the hero is capped at 540 px; a higher-resolution original would look sharper on large retina screens.
+
+## 12. Confirmed by Sunil, 21 Dec 2026 (supersedes the rows above)
+
+- **Education:** Class X completed in 2021. B.Tech CGPA 7.8, batch 2023–27. Coursework is still unconfirmed and hidden.
+- **Publications:** the ICADCML 2027 paper and the CRC Press / Taylor & Francis chapter (first author) are both *accepted, publishing soon*. Authors and DOIs will be added on publication.
+- **Leadership:**
+  - Editorial & Research Head, Finance Club, MITS-DU.
+  - Delegate, Yuva Sangam Phase 5.
+  - Viksit Bharat Young Leaders Dialogue, reached the state level.
+  - Head Boy at school.
+  - Hindi Samiti events: Tulsi Mahotsav, debate competitions, Sham-e-Ulfat, MITS Chaupal.
+- **Hackathons and challenges** (no ranks or team counts shown):
+  - Health in Pixels at AIFEST, Chandigarh University: finalist.
+  - WitchHunt AI Hackathon: finalist.
+  - Lam Research Challenge, IISc Bangalore: participant.
+  - Blockchain India Challenge: participant.
+  - The earlier "top 30 of 500+" line is removed.
+- **Certificates read directly (status `verified`).** Roll numbers, certificate IDs and serial numbers are not published.
+  - Deep Learning for NLP: NPTEL, IIT Kharagpur, Jul–Oct 2026, 12 weeks, Elite, 63%.
+  - AI for Economics: NPTEL, IIT Kharagpur, Jul–Sep 2026, 8 weeks, Elite, 60%.
+  - OpenCV Bootcamp: OpenCV University, Certificate of Excellence, 100%, March 2026.
+  - Blockchain Technology and its Applications: in-house workshop, Centre for AI, MITS-DU, 24 Feb 2025, certificate of participation.
+- **Still hidden:**
+  - iStudio and NIT Calicut internships;
+  - Youth Parliament;
+  - coursework;
+  - the R course dates;
+  - Aspire designation ("Alumnus" or "Participant");
+  - Hindi Samiti duration.

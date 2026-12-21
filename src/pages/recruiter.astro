@@ -61,7 +61,7 @@ const pubs = shown(publications);
     {pubs.length > 0 && (
       <section>
         <h2>Publications</h2>
-        <ul>{pubs.map((p) => <li>{p.title} — <em>{p.venue}</em>{p.year && `, ${p.year}`} ({p.status}){p.doi && <> · <a href={`https://doi.org/${p.doi}`}>DOI</a></>}</li>)}</ul>
+        <ul>{pubs.map((p) => <li>{p.title} — <em>{p.venue}</em>{p.year && `, ${p.year}`} ({p.status === 'accepted' ? 'accepted, publishing soon' : p.status}){p.doi && <> · <a href={`https://doi.org/${p.doi}`}>DOI</a></>}</li>)}</ul>
       </section>
     )}
 

@@ -6,15 +6,15 @@ import { shown, SHOW_PENDING } from '../lib/verify';
 interface Props { items: Publication[]; headingLevel?: 'h3' | 'h2' }
 const { items, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
-const STATUS = { published: 'Published', accepted: 'Accepted', 'under-review': 'Under review', preprint: 'Preprint', unknown: 'Status to confirm' } as const;
+const STATUS = { published: 'Published', accepted: 'Accepted · publishing soon', 'under-review': 'Under review', preprint: 'Preprint', unknown: 'Status to confirm' } as const;
 const list = shown(items);
-const bold = (authors: string) => authors.split(profile.name);
+const bold = (authors?: string) => (authors ? authors.split(profile.name) : []);
 ---
 
 <ol class="pubs">
   {list.map((p) => (
     <li class:list={[{ pending: SHOW_PENDING && p.verify === 'confirm' }]}>
-      <p class="yr">{p.year ?? '—'}</p>
+      <p class="yr">{p.year ?? <span class="soon">Soon</span>}</p>
       <div>
         <p class="meta">
           <span class:list={['pill-status', p.status === 'unknown' ? 'unverified' : p.status]}>{STATUS[p.status]}</span>
@@ -23,7 +23,7 @@ const bold = (authors: string) => authors.split(profile.name);
           {SHOW_PENDING && p.verify === 'confirm' && <span class="pending-tag">To confirm · {p.source}</span>}
         </p>
         <H class="t">{p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}</H>
-        <p class="by">{bold(p.authors).map((part, j) => <>{j > 0 && <strong>{profile.name}</strong>}{part}</>)}</p>
+        {p.authors && <p class="by">{bold(p.authors).map((part, j) => <>{j > 0 && <strong>{profile.name}</strong>}{part}</>)}</p>}
         <p class="venue"><em>{p.venue}</em></p>
         <p class="dom">{p.domain}</p>
         {p.summary && <p class="sum">{p.summary}</p>}
@@ -43,6 +43,7 @@ const bold = (authors: string) => authors.split(profile.name);
   .pubs > li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.5rem 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   @media (max-width: 34rem) { .pubs > li { grid-template-columns: minmax(0, 1fr); } }
   .yr { font: 400 var(--step-2)/1 var(--font-display); color: var(--accent); margin: 0; }
+  .soon { font-size: 0.8125rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; font: 600 0.6875rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.6rem; }
   .t { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); line-height: 1.2; margin-bottom: 0.6rem; max-width: 40ch; }
   .t a { text-decoration: none; }
