@@ -159,3 +159,9 @@ No retouching beyond cropping. The source photo is 720 px wide, so the hero is c
   - the R course dates;
   - Aspire designation ("Alumnus" or "Participant");
   - Hindi Samiti duration.
+
+## 13. Confirmed by Sunil, 21 Dec 2026 (later)
+
+- Aspire Leaders Program: **Alumnus**. Shown in the hero as "Aspire Leaders Program Alumnus".
+- Hindi Samiti, Head of Content & Editing: **2 years**.
+- Finance Club, Editorial & Research Head: **1 year**.

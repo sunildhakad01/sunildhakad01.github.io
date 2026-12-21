@@ -16,7 +16,7 @@ const other = list.filter((l) => l.did.length === 0);
     <div class="roles">
       {main.map((l) => (
         <article class:list={[{ pending: SHOW_PENDING && l.verify === 'confirm' }]}>
-          <p class="org">{l.org}{l.orgNative && <span lang="hi"> · {l.orgNative}</span>}</p>
+          <p class="org">{l.org}{l.orgNative && <span lang="hi"> · {l.orgNative}</span>}{l.when && <span class="dur"> · {l.when}</span>}</p>
           <h3>{l.role}{SHOW_PENDING && l.verify === 'confirm' && <span class="pending-tag">to confirm</span>}</h3>
           <p>{l.text}</p>
           <ul>{l.did.map((d) => <li>{d}</li>)}</ul>
@@ -39,6 +39,7 @@ const other = list.filter((l) => l.did.length === 0);
   @media (min-width: 52rem) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; } }
   article { border-top: 2px solid var(--accent); padding-top: 1.25rem; }
   .org { font: 600 0.75rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem; }
+  .dur { color: var(--accent); }
   .org [lang='hi'] { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
   h3 { font-size: var(--step-2); margin-bottom: 0.6rem; }
   article > p { color: var(--ink-2); }

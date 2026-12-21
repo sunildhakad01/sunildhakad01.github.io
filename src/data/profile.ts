@@ -14,7 +14,7 @@ export const profile = {
   intro:
     'I build AI and data systems — retrieval, agents, deep learning — and measure whether they work. Around that sit research, writing and editing in Hindi and English, and a long interest in how markets behave.',
   now: 'B.Tech, Artificial Intelligence & Data Science · MITS-DU, Gwalior',
-  honours: ['Reliance Foundation Scholar', 'Aspire Leaders Program, 2025'],
+  honours: ['Reliance Foundation Scholar', 'Aspire Leaders Program Alumnus'],
   location: 'India',
   description:
     'Sunil Dhakad — AI/ML engineer, data scientist and software engineer. Retrieval and agentic systems, deep learning, applied research, writing and quantitative interests.',
