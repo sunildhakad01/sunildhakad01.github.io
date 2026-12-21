@@ -16,17 +16,37 @@ import type { Publication } from './types';
  *   code: 'https://github.com/sunildhakad01/…',
  * },
  */
-export const publications: Publication[] = [];
+// Source: ORCID 0009-0001-5793-9348 (works list, retrieved 21 Dec 2026). Authors in printed order.
+export const publications: Publication[] = [
+  {
+    title: 'AI-Based Fault Detection and Feature Selection for Reliable Operation of PV-Based Industrial Microgrids',
+    authors: 'Rishabh Rangawat, Aftab Ahmed Ansari, Sunil Dhakad, Nirav Tolia',
+    venue: '2026 IEEE 6th International Conference on Sustainable Energy and Future Electric Transportation (SEFET)',
+    year: 2026,
+    status: 'published',
+    domain: 'Machine learning · Power systems',
+    doi: '10.1109/SEFET69291.2026.11687182',
+  },
+  {
+    title: 'Resilient IoT V2G Architecture with Degradation-Aware Scheduling and Intermittent Connectivity Support',
+    authors: 'Aftab Ahmed Ansari, Rishabh Rangawat, Sunil Dhakad',
+    venue: '2026 IEEE 2nd International Conference on Renewable Energy and Sustainable E-Mobility (RESEM)',
+    year: 2026,
+    status: 'published',
+    domain: 'IoT · Vehicle-to-grid · Energy systems',
+    doi: '10.1109/RESEM70152.2026.11721690',
+  },
+];
 
 /** Areas I work in. Shown with or without publications; nothing here claims a result. */
 export const researchAreas = [
   {
     title: 'Fault detection in industrial microgrids',
-    text: 'Classifying faults from electrical measurements with comparative and ensemble models, with attention to which features carry the signal.',
+    text: 'Machine-learning fault detection for PV-based industrial microgrids, and selecting the features that carry the signal (IEEE SEFET 2026).',
   },
   {
     title: 'Vehicle-to-grid optimisation',
-    text: 'Edge–fog–cloud coordination of EV charging and discharging that accounts for battery state of health.',
+    text: 'An IoT vehicle-to-grid architecture whose scheduling accounts for battery degradation and keeps working through intermittent connectivity (IEEE RESEM 2026).',
   },
   {
     title: 'Healthcare data governance',

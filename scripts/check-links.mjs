@@ -34,7 +34,7 @@ for (const { from, href } of links) {
   if (hash && target.endsWith('/') && !ids.get(target)?.has(hash)) broken.push(`${from} → ${href} (missing #${hash})`);
 }
 
-const skip = (u) => /\/\/localhost|sunildhakad01\.github\.io|linkedin\.com|scholar\.google\.com|orcid\.org/.test(u); // own domain; LinkedIn, Google Scholar and ORCID block bots
+const skip = (u) => /\/\/localhost|sunildhakad01\.github\.io|linkedin\.com|scholar\.google\.com|orcid\.org|doi\.org/.test(u); // own domain; LinkedIn, Google Scholar, ORCID and IEEE Xplore (via doi.org) block bots
 const results = await Promise.all([...external].map(async ([url, from]) => {
   if (skip(url)) return { url, from, status: 'skipped' };
   try {

@@ -52,7 +52,8 @@ export interface Publication {
   year: number;
   status: 'published' | 'accepted' | 'under-review' | 'preprint';
   domain: string;
-  summary: string;
+  /** Only from the paper's own abstract; leave out rather than paraphrase a title. */
+  summary?: string;
   doi?: string;
   url?: string;
   code?: string;

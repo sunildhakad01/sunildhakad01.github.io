@@ -1,5 +1,6 @@
 ---
 import { publications, researchAreas, practice } from '../data/research';
+import { profile } from '../data/profile';
 
 const STATUS = { published: 'Published', accepted: 'Accepted', 'under-review': 'Under review', preprint: 'Preprint' } as const;
 ---
@@ -18,8 +19,9 @@ const STATUS = { published: 'Published', accepted: 'Accepted', 'under-review': '
           <li>
             <p class="label">{p.domain} · {p.year} · <span class:list={['pill', p.status]}>{STATUS[p.status]}</span></p>
             <h3>{p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
-            <p class="by">{p.authors} — <em>{p.venue}</em></p>
-            <p>{p.summary}</p>
+            <p class="by">{p.authors.split(profile.name).map((part, i) => <>{i > 0 && <strong>{profile.name}</strong>}{part}</>)} — <em>{p.venue}</em></p>
+            {p.summary && <p>{p.summary}</p>}
+            {p.doi && <p class="doi">DOI <a href={`https://doi.org/${p.doi}`}>{p.doi}</a></p>}
             {p.code && <p><a href={p.code}>Implementation →</a></p>}
           </li>
         ))}
@@ -48,6 +50,8 @@ const STATUS = { published: 'Published', accepted: 'Accepted', 'under-review': '
   .pubs li { border-top: 1px solid var(--line-strong); padding-top: 1.25rem; max-width: 52rem; }
   .pubs h3 { font-size: var(--step-2); margin: 0.5rem 0; }
   .pubs .by { color: var(--ink-2); font-size: 0.9375rem; }
+  .pubs .by strong { color: var(--ink); font-weight: 600; }
+  .doi { font: 0.8125rem var(--font-mono); color: var(--ink-3); margin: 0; }
   .pill { padding: 0.1em 0.5em; border-radius: 3px; background: var(--surface-2); }
   .pill.published { background: var(--accent-soft); color: var(--accent); }
   .cols { display: grid; gap: 3rem; }
