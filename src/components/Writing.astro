@@ -1,0 +1,39 @@
+---
+import { writing } from '../data/life';
+---
+
+<section id="writing" class="section tint" aria-labelledby="writing-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Writing & editorial</p>
+      <h2 id="writing-title">Words are another way of building.</h2>
+      <p class="lede">I write in Hindi and English: research papers, technical case studies, and editorial work for a literary society. The common thread is making a hard idea easy to follow without making it less true.</p>
+    </div>
+    <div class="grid">
+      <blockquote class="pull">
+        <p>The number, the threshold, and the file it came from.</p>
+        <footer>— how I try to write every case study on this site</footer>
+      </blockquote>
+      <ul class="crafts">
+        {writing.crafts.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p><a href={c.evidence}>See it <span aria-hidden="true">→</span></a></li>)}
+      </ul>
+    </div>
+    {writing.samples.length > 0 ? (
+      <ul class="samples">{writing.samples.map((s) => <li lang={s.lang}>{s.href ? <a href={s.href}>{s.title}</a> : s.title} <span>{s.kind}</span></li>)}</ul>
+    ) : null}
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; } }
+  .pull { margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--accent); }
+  .pull p { font: 400 var(--step-3)/1.15 var(--font-display); color: var(--accent); letter-spacing: -0.015em; margin-bottom: 1rem; }
+  .pull footer { font-size: 0.875rem; color: var(--ink-3); }
+  .crafts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem 2rem; }
+  @media (min-width: 40rem) { .crafts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .crafts h3 { font-family: var(--font-body); font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem; }
+  .crafts p { color: var(--ink-2); font-size: 0.9375rem; margin-bottom: 0.4rem; }
+  .crafts a { font-size: 0.875rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .samples { margin-top: 2.5rem; }
+</style>

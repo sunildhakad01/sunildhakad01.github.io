@@ -1,0 +1,32 @@
+---
+/**
+ * The signature motif: one continuous line that runs beside each timeline and changes character
+ * with the subject — a hand-drawn curve for school, a computational graph for engineering, a
+ * price-like trace for markets. Drawn as the section scrolls into view (scroll-driven CSS, no JS).
+ * Without support, or with reduced motion, it is simply there, fully drawn.
+ */
+interface Props { variant?: 'hand' | 'graph' | 'trace' }
+const { variant = 'hand' } = Astro.props;
+const d = {
+  hand: 'M12 0 C 2 60, 22 110, 12 170 S 4 280, 14 340 S 22 450, 12 520 S 6 620, 12 700',
+  graph: 'M12 0 V 120 H 20 V 240 H 4 V 360 H 18 V 480 H 8 V 600 H 12 V 700',
+  trace: 'M12 0 L 18 40 L 6 80 L 16 130 L 9 170 L 20 220 L 4 280 L 15 330 L 10 380 L 19 440 L 5 500 L 14 560 L 8 620 L 12 700',
+}[variant];
+---
+<svg class:list={['thread', variant]} viewBox="0 0 24 700" preserveAspectRatio="none" aria-hidden="true">
+  <path class="base" d={d} />
+  <path class="ink" d={d} pathLength="1" />
+</svg>
+
+<style>
+  .thread { position: absolute; top: 0; bottom: 0; left: 0; width: 24px; height: 100%; overflow: visible; pointer-events: none; }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .base { stroke: var(--line); stroke-width: 1.5; }
+  .ink { stroke: var(--accent); stroke-width: 1.8; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ink { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% exit 60%; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+    }
+  }
+</style>

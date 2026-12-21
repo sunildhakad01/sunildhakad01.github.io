@@ -1,6 +1,9 @@
 # Sunil Dhakad — portfolio
 
-Static site built with [Astro](https://astro.build). Theme: **Intelligence. Engineered.** — every claim on the site links to the file it comes from.
+Static site built with [Astro](https://astro.build). Concept: **Beyond One Discipline**. Engineering first, with research, writing, planning and markets around it. Every number links to the file it comes from.
+
+- `docs/REDESIGN.md`: audit, design system, information architecture, test results, deploy steps
+- `docs/CONTENT-INVENTORY.md`: every fact on the site, with its source and verification status
 
 ## Run
 
@@ -16,21 +19,19 @@ npm run verify:links # every internal anchor and external link in dist/
 
 | Path | What |
 |---|---|
-| `src/data/projects.ts` | **Source of truth** for projects: curated order (`rank`), evidence with source links, architecture layers |
-| `src/data/profile.ts` | Name, positioning, links, about text, founder section. `null` links are hidden |
-| `src/data/research.ts` | Publications (empty until verified), research areas, research practice |
-| `src/data/expertise.ts` | Expertise areas and the Engineering Atlas (skill → projects) |
-| `src/data/journey.ts` | Milestones |
-| `src/content/work/*.md` | Case studies (frontmatter: role, collaboration, overview) |
-| `src/components/` | UI: Hero, SelectedWork (filters), Expertise (atlas), InsideTheSystem (architecture), CommandPalette, … |
-| `scripts/` | `check-links.mjs`, `sync-github.mjs` (build-time GitHub metadata, fails on renamed/archived repos), `og.cjs` (social image) |
+| `src/data/profile.ts` | Name, positioning, links, first-person biography |
+| `src/data/projects.ts` | Projects: order (`rank`), homepage slot (`tier`), card fields, evidence with source links, architecture layers |
+| `src/data/research.ts` | Publications with real status and a `verify` flag; research areas; research practice |
+| `src/data/life.ts` | Education, recognition, certifications, experience, leadership, writing, planning, markets |
+| `src/data/expertise.ts` | Engineering atlas (skill → project, paper, course or role) |
+| `src/content/work/*.md` | Case studies |
+| `src/lib/verify.ts` | Hides `verify: 'confirm'` items and `pending` fields unless `PUBLIC_SHOW_PENDING=1` |
+| `src/styles/global.css` | Design tokens |
+| `src/assets/portrait.*` | The portrait (optional; a placeholder holds the frame until it exists) |
 
 ## Updating content
 
-- **Add a publication:** add an entry to `publications` in `src/data/research.ts` with its real status (`published`, `accepted`, `under-review`, `preprint`). The section and recruiter view pick it up automatically.
-- **Add the resume:** put the file at `public/resume.pdf`. Download links appear on the next build; until then they are not rendered.
-- **Add an email / Scholar / ORCID:** fill the `null` fields in `src/data/profile.ts`.
-- **Add a project:** add it to `projects.ts`. It only appears in the default view if it has a `rank`. A filter tab appears only when at least one project has that category.
+See section 8 of `docs/REDESIGN.md`. In short: edit the data file, mark anything unchecked with `verify: 'confirm'`, and preview it with `PUBLIC_SHOW_PENDING=1 npm run build && npx astro preview`.
 
 ## Deploy
 

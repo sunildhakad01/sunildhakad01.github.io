@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -19,14 +20,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 
 const person = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).toString(),
   name: profile.name,
-  jobTitle: profile.role,
+  jobTitle: profile.roles.join(', '),
   url: Astro.site?.toString(),
+  email: profile.links.email ? `mailto:${profile.links.email}` : undefined,
   sameAs: [profile.links.github, profile.links.linkedin, profile.links.scholar, profile.links.orcid].filter(Boolean),
-  worksFor: { '@type': 'Organization', name: 'MediVault Technologies Pvt. Ltd.' },
-  knowsAbout: ['Machine learning', 'Retrieval-augmented generation', 'Agentic AI', 'Data engineering', 'Backend engineering'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Madhav Institute of Technology & Science, Gwalior' },
+  knowsLanguage: ['hi', 'en'],
+  knowsAbout: ['Machine learning', 'Deep learning', 'Retrieval-augmented generation', 'Agentic AI', 'Data science', 'Software engineering', 'Quantitative finance'],
+};
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.toString(),
+  mainEntity: person,
 };
 ---
 
@@ -39,8 +48,8 @@ const person = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="author" content={profile.name} />
-    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -57,7 +66,7 @@ const person = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd ?? person)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd ?? profilePage)} />
 
     <!-- Theme before first paint: stored choice, else the system setting. -->
     <script is:inline>

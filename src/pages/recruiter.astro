@@ -3,30 +3,38 @@ import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
 import { curated } from '../data/projects';
 import { publications } from '../data/research';
-import { journey } from '../data/journey';
-import { hasResume } from '../lib/site';
+import { education, experience, recognition, certifications } from '../data/life';
+import { hasResume, projectHref } from '../lib/site';
+import { shown, fieldShown } from '../lib/verify';
+import { Picture } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
 
 const skills = [
-  ['AI & ML', 'PyTorch, CNN/RNN sequence models, beam search, model evaluation (BLEU, recall@k, MRR, held-out sensitivity)'],
-  ['Generative & agentic AI', 'RAG (hybrid retrieval, reranking, RAPTOR, knowledge graph), MCP servers, tool use, LLM safety guards, agent evals'],
-  ['Data', 'PostgreSQL (row-level security, migrations, triggers), SQL, pandas/NumPy, backtesting, data collection & backfill'],
-  ['Backend', 'TypeScript/Node.js (Express), Python (Flask, FastAPI), OAuth & sessions, queues/outbox, API design'],
-  ['Infrastructure', 'Docker Compose, Caddy, GitHub Actions, Prometheus/Grafana, Playwright, k6'],
+  ['AI & ML', 'Python, PyTorch, deep learning (CNN/RNN), computer vision, model evaluation (BLEU, recall@k, held-out sensitivity)'],
+  ['Generative & agentic AI', 'RAG (hybrid retrieval, reranking), embeddings, MCP servers, tool use, LLM safety guards, agent evaluations'],
+  ['Data science', 'pandas, NumPy, time-series and backtesting, R and business intelligence (NPTEL)'],
+  ['Software', 'TypeScript/Node.js, React/Next.js, Python (FastAPI, Flask), OAuth & sessions, queues and workers'],
+  ['Infrastructure', 'PostgreSQL (row-level security), Valkey, Docker, Caddy, GCP, Playwright, k6, Prometheus/Grafana'],
 ];
+const pubs = shown(publications);
 ---
 
-<Base title="Recruiter view" description={`One-page summary of ${profile.name}: expertise, strongest projects with evidence, and contact.`}>
+<Base title="Recruiter view" description={`One-page summary of ${profile.name}: projects, research, education, certifications and contact.`}>
   <div class="wrap rv">
     <header>
       <p class="label">Recruiter view · one page · prints cleanly</p>
-      <h1>{profile.name}</h1>
+      <div class="id">
+        <Picture src={headshot} alt={`${profile.name}, headshot`} widths={[96, 192]} sizes="96px" formats={['avif', 'webp']} class="shot" loading="eager" />
+        <h1>{profile.name}</h1>
+      </div>
       <p class="pos">{profile.roles.join(' · ')}</p>
       <p>{profile.intro}</p>
       <p class="links">
+        {hasResume && <a class="btn btn-primary" href={profile.resumePath} download>Resume (PDF)</a>}
+        {profile.links.email && <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>}
         <a href={profile.links.github}>GitHub</a>
         <a href={profile.links.linkedin}>LinkedIn</a>
-        {profile.links.email && <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>}
-        {hasResume && <a href={profile.resumePath} download>Resume (PDF)</a>}
+        {profile.links.scholar && <a href={profile.links.scholar}>Google Scholar</a>}
         <a href="/">Full portfolio</a>
       </p>
     </header>
@@ -36,10 +44,10 @@ const skills = [
       <ol class="work">
         {curated.slice(0, 4).map((p) => (
           <li>
-            <h3><a href={p.caseStudy ? `/work/${p.id}` : p.repo}>{p.title}</a> <span class="k">— {p.kicker}</span></h3>
+            <h3><a href={projectHref(p)}>{p.title}</a> <span class="k">— {p.domain}</span></h3>
             <p>{p.oneLiner}</p>
-            {p.evidence.length > 0 && <p class="ev">{p.evidence.slice(0, 3).map((e) => <span><strong>{e.value}</strong> {e.label}</span>)}</p>}
-            <p class="st">{p.status}</p>
+            {p.result && <p class="ev"><strong>{p.result}</strong></p>}
+            <p class="st">{p.status} · {p.tags.join(', ')}</p>
           </li>
         ))}
       </ol>
@@ -50,25 +58,40 @@ const skills = [
       <dl class="skills">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
 
-    {publications.length > 0 && (
+    {pubs.length > 0 && (
       <section>
         <h2>Publications</h2>
-        <ul>{publications.map((p) => <li>{p.title} — <em>{p.venue}</em>, {p.year} ({p.status})</li>)}</ul>
+        <ul>{pubs.map((p) => <li>{p.title} — <em>{p.venue}</em>{p.year && `, ${p.year}`} ({p.status}){p.doi && <> · <a href={`https://doi.org/${p.doi}`}>DOI</a></>}</li>)}</ul>
       </section>
     )}
 
     <section>
-      <h2>Education & experience</h2>
-      <ul class="plain">{journey.filter((j) => !j.when).map((j) => <li><strong>{j.title}</strong> — {j.text}</li>)}</ul>
+      <h2>Experience</h2>
+      <ul class="plain">{shown(experience).map((x) => <li><strong>{x.role}</strong>, {x.org} — {x.text}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul class="plain">{shown(education).slice().reverse().map((e) => <li><strong>{e.stage}</strong> — {e.title}, {e.org}, {e.place}{fieldShown(e, 'when') && e.when && ` (${e.when})`}{fieldShown(e, 'score') && e.score && ` · ${e.score}`}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Scholarships, recognition & certifications</h2>
+      <ul class="plain">
+        {shown(recognition).map((r) => <li><strong>{r.title}</strong>{r.when && fieldShown(r, 'when') && ` (${r.when})`} — {r.text}</li>)}
+        {shown(certifications).map((c) => <li><strong>{c.title}</strong> — {c.via}, {c.issuer}{c.when && fieldShown(c, 'when') && `, ${c.when}`}{c.result && ` · ${c.result}`}</li>)}
+      </ul>
     </section>
   </div>
 </Base>
 
 <style>
   .rv { max-width: 52rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-  h1 { font-size: var(--step-3); margin: 0.75rem 0 0.25rem; }
+  .id { display: flex; align-items: center; gap: 1.25rem; margin-top: 0.75rem; }
+  .id :global(.shot) { width: 96px; height: auto; aspect-ratio: 382 / 472; object-fit: cover; border-radius: 2px 12px 2px 12px; }
+  h1 { font-size: var(--step-3); margin: 0 0 0.25rem; }
   .pos { font-family: var(--font-mono); font-size: 0.875rem; color: var(--accent); }
-  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; overflow-wrap: anywhere; }
   section { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
   h2 { font: 500 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 1rem; }
   .work { padding-left: 1.2rem; display: grid; gap: 1.25rem; margin: 0; }

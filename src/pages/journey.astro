@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
+import Recognition from '../components/Recognition.astro';
+import Leadership from '../components/Leadership.astro';
+---
+
+<Base title="Journey" description="Education, experience, scholarships, certifications and leadership of Sunil Dhakad.">
+  <header class="wrap head">
+    <p class="label"><a href="/">Home</a> / Journey</p>
+    <h1>Journey</h1>
+    <p class="lede">School, university, scholarships, courses and the roles I have held — in one place.</p>
+    <nav aria-label="On this page" class="jump">
+      <a href="#education">Education</a><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#certifications">Certifications</a><a href="#leadership">Leadership</a>
+    </nav>
+  </header>
+  <Education full />
+  <Experience />
+  <Recognition />
+  <Leadership />
+</Base>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; }
+  .label a { text-decoration: none; }
+  h1 { font-size: var(--step-4); letter-spacing: -0.025em; margin: 0.75rem 0 1rem; }
+  .lede { color: var(--ink-2); max-width: 56ch; font-size: var(--step-1); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+  .jump a { font-size: 0.875rem; font-weight: 600; padding: 0.4em 0.9em; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+</style>

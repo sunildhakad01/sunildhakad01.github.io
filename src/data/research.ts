@@ -26,6 +26,10 @@ export const publications: Publication[] = [
     status: 'published',
     domain: 'Machine learning · Power systems',
     doi: '10.1109/SEFET69291.2026.11687182',
+    source: 'ORCID',
+    verify: 'verified',
+    position: 'Co-author',
+    kind: 'conference',
   },
   {
     title: 'Resilient IoT V2G Architecture with Degradation-Aware Scheduling and Intermittent Connectivity Support',
@@ -35,6 +39,34 @@ export const publications: Publication[] = [
     status: 'published',
     domain: 'IoT · Vehicle-to-grid · Energy systems',
     doi: '10.1109/RESEM70152.2026.11721690',
+    source: 'ORCID',
+    verify: 'verified',
+    position: 'Co-author',
+    kind: 'conference',
+  },
+  // From Sunil's brief (citing his resume). Not in ORCID or any public index reachable here:
+  // hidden in production until status, authors and link are confirmed.
+  {
+    title: 'Consent-Gated Retrieval for Clinical RAG: Version-Aware Authorization and Revocation on Permissioned Blockchain',
+    authors: 'Sunil Dhakad, et al. (author list to confirm)',
+    venue: 'ICADCML 2027',
+    year: 2027,
+    status: 'accepted',
+    domain: 'Retrieval-augmented generation · Access control · Healthcare',
+    source: 'Resume (per brief)',
+    verify: 'confirm',
+    kind: 'conference',
+  },
+  {
+    title: 'MediVault: A Cyber-Resilient Blockchain and AI Framework for Secure Healthcare IoT and Digital Twin Ecosystems',
+    authors: 'Sunil Dhakad, et al. (author list to confirm)',
+    venue: 'Book chapter, CRC Press / Taylor & Francis (book title to confirm)',
+    status: 'unknown',
+    domain: 'Healthcare IoT · Security · AI',
+    source: 'Resume (per brief)',
+    verify: 'confirm',
+    position: 'First author',
+    kind: 'chapter',
   },
 ];
 
