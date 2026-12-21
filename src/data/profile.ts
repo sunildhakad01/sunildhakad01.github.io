@@ -15,7 +15,7 @@ export const profile = {
     'Sunil Dhakad — AI/ML engineer building retrieval-augmented, agentic and data-intensive systems, with the evaluations to show they work.',
   links: {
     github: 'https://github.com/sunildhakad01',
-    linkedin: 'https://www.linkedin.com/in/sunil-dhakad-a57381311',
+    linkedin: 'https://www.linkedin.com/in/sunil-dhakad',
     /** Set to a public professional address to show it. */
     email: 'sunildhak3394@gmail.com' as string | null,
     scholar: 'https://scholar.google.com/citations?user=pIGQTKoAAAAJ' as string | null,
