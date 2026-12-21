@@ -1,0 +1,142 @@
+---
+import { curated } from '../data/projects';
+import { CATEGORY_LABELS, type Category } from '../data/types';
+import EvidenceGrid from './EvidenceGrid.astro';
+
+// Only offer filters that have at least one project behind them.
+const cats = (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => curated.some((p) => p.categories.includes(c)));
+const flagship = curated.filter((p) => p.tier === 'flagship');
+const supporting = curated.filter((p) => p.tier === 'supporting');
+const range = curated.filter((p) => p.tier === 'range');
+---
+
+<section id="work" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">01</span> Selected work</p>
+      <h2>Systems, ranked by depth — not by date.</h2>
+      <p class="lede">Ordered by a weighted score of AI relevance, engineering depth, impact and evidence. Each number links to the file it comes from; each project says what it is not.</p>
+    </div>
+
+    <div class="filters no-print" role="group" aria-label="Filter projects">
+      <button type="button" aria-pressed="true" data-filter="all">All projects</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{CATEGORY_LABELS[c]}</button>)}
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <div class="list">
+      {flagship.map((p, i) => (
+        <article class="feature" data-cats={p.categories.join(' ')} aria-labelledby={`t-${p.id}`}>
+          <div class="meta">
+            <p class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {p.kicker}</p>
+            <p class="status">{p.status}</p>
+          </div>
+          <div class="body">
+            <h3 id={`t-${p.id}`}><a href={`/work/${p.id}`}>{p.title}</a></h3>
+            <p class="one">{p.oneLiner}</p>
+            <dl class="pbw">
+              <div><dt>Problem</dt><dd>{p.problem}</dd></div>
+              <div><dt>What I built</dt><dd>{p.built}</dd></div>
+              <div><dt>Why it matters</dt><dd>{p.why}</dd></div>
+            </dl>
+            <ul class="cx">{p.complexity.slice(0, 3).map((c) => <li>{c}</li>)}</ul>
+            <EvidenceGrid items={p.evidence} />
+            <p class="stack">{p.stack.map((s) => <span class="chip">{s}</span>)}</p>
+            <p class="links">
+              <a class="btn btn-primary" href={`/work/${p.id}`}>Read the case study <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href={p.repo}>Source on GitHub</a>
+            </p>
+          </div>
+        </article>
+      ))}
+
+      <div class="pair">
+        {supporting.map((p, i) => (
+          <article class="card" data-cats={p.categories.join(' ')} aria-labelledby={`t-${p.id}`}>
+            <p class="label"><span class="n">{String(flagship.length + i + 1).padStart(2, '0')}</span> {p.kicker}</p>
+            <h3 id={`t-${p.id}`}>{p.caseStudy ? <a href={`/work/${p.id}`}>{p.title}</a> : p.title}</h3>
+            <p class="one">{p.oneLiner}</p>
+            <p class="built">{p.built}</p>
+            <ul class="cx">{p.complexity.slice(0, 3).map((c) => <li>{c}</li>)}</ul>
+            {p.evidence.length > 0 && <EvidenceGrid items={p.evidence} />}
+            <p class="status">{p.status}</p>
+            <p class="links">
+              {p.caseStudy && <a href={`/work/${p.id}`}>Case study →</a>}
+              <a href={p.repo}>Source →</a>
+            </p>
+          </article>
+        ))}
+      </div>
+
+      {range.map((p) => (
+        <article class="row" data-cats={p.categories.join(' ')} aria-labelledby={`t-${p.id}`}>
+          <p class="label">Also built · {p.kicker}</p>
+          <h3 id={`t-${p.id}`}>{p.title}</h3>
+          <p class="one">{p.oneLiner} <a href={p.repo}>Source →</a></p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#work [data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('#work [data-cats]')];
+  const status = document.querySelector<HTMLElement>('[data-filter-status]')!;
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let shown = 0;
+      items.forEach((el) => {
+        const on = f === 'all' || el.dataset.cats!.split(' ').includes(f);
+        el.hidden = !on;
+        if (on) shown++;
+      });
+      status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+    }),
+  );
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.5rem; }
+  .filters button {
+    padding: 0.45em 0.9em; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer;
+    font-size: 0.875rem; color: var(--ink-2);
+  }
+  .filters button:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .list { display: grid; gap: clamp(3rem, 7vw, 5rem); }
+  [hidden] { display: none !important; }
+
+  .feature { display: grid; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--line-strong); }
+  @media (min-width: 60rem) { .feature { grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; } }
+  .meta { display: flex; flex-direction: column; gap: 0.75rem; }
+  .feature h3 { font-size: var(--step-3); letter-spacing: -0.02em; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  .one { font-size: var(--step-1); color: var(--ink-2); margin: 0.75rem 0 1.5rem; max-width: 52ch; line-height: 1.45; }
+  .pbw { display: grid; gap: 1.25rem; margin: 0 0 1.5rem; }
+  @media (min-width: 48rem) { .pbw { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pbw dt { font: 500 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 0.4rem; }
+  .pbw dd { margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+  .cx { margin: 0 0 1.75rem; padding: 0; list-style: none; display: grid; gap: 0.45rem; font-size: 0.9375rem; color: var(--ink-2); }
+  .cx li { padding-left: 1.2rem; position: relative; }
+  .cx li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.6rem; height: 1px; background: var(--accent); }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1.5rem 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; align-items: center; margin: 0; }
+
+  .pair { display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .card h3 { font-size: var(--step-2); margin-top: 0.75rem; }
+  .card .one { font-size: 1.0625rem; margin-bottom: 1rem; }
+  .card .built { font-size: 0.9375rem; color: var(--ink-2); }
+  .card .status { margin: 1rem 0 0.75rem; }
+  .card .links a { font-size: 0.9375rem; }
+
+  .row { display: grid; gap: 0.35rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  @media (min-width: 60rem) { .row { grid-template-columns: 14rem 14rem minmax(0, 1fr); gap: 2rem; align-items: baseline; } }
+  .row h3 { font-size: var(--step-1); }
+  .row .one { font-size: 1rem; margin: 0; }
+</style>

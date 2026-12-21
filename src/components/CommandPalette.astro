@@ -1,0 +1,113 @@
+---
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+import { hasResume } from '../lib/site';
+
+type Item = { label: string; hint: string; href?: string; action?: string };
+const items: Item[] = [
+  { label: 'Selected work', hint: 'Section', href: '/#work' },
+  ...projects.filter((p) => p.caseStudy).map((p) => ({ label: p.title, hint: 'Case study', href: `/work/${p.id}` })),
+  { label: 'Engineering atlas', hint: 'Skills → projects', href: '/#expertise' },
+  { label: 'Research', hint: 'Section', href: '/#research' },
+  { label: 'About', hint: 'Section', href: '/#about' },
+  { label: 'Recruiter view', hint: 'One-page summary', href: '/recruiter' },
+  ...(hasResume ? [{ label: 'Resume (PDF)', hint: 'Download', href: profile.resumePath }] : []),
+  { label: 'GitHub', hint: 'External', href: profile.links.github },
+  { label: 'LinkedIn', hint: 'External', href: profile.links.linkedin },
+  { label: 'Contact', hint: 'Section', href: '/#contact' },
+  { label: 'Toggle light / dark theme', hint: 'Action', action: 'theme' },
+];
+---
+
+<dialog class="palette" aria-label="Command menu">
+  <div class="box">
+    <label class="sr-only" for="palette-input">Search the site</label>
+    <input
+      id="palette-input"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Jump to a project, section or link…"
+    />
+    <ul id="palette-list" role="listbox" aria-label="Results">
+      {items.map((it, i) => (
+        <li role="option" id={`pal-${i}`} data-href={it.href} data-action={it.action} aria-selected="false">
+          <span>{it.label}</span><span class="hint">{it.hint}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="empty" hidden>No match.</p>
+    <p class="foot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.palette')!;
+  const input = dlg.querySelector<HTMLInputElement>('input')!;
+  const options = [...dlg.querySelectorAll<HTMLLIElement>('[role=option]')];
+  const empty = dlg.querySelector<HTMLParagraphElement>('.empty')!;
+  let active = 0;
+  let opener: HTMLElement | null = null;
+
+  const visible = () => options.filter((o) => !o.hidden);
+  const setActive = (i: number) => {
+    const v = visible();
+    if (!v.length) { input.removeAttribute('aria-activedescendant'); return; }
+    active = (i + v.length) % v.length;
+    v.forEach((o, j) => o.setAttribute('aria-selected', String(j === active)));
+    input.setAttribute('aria-activedescendant', v[active].id);
+    v[active].scrollIntoView({ block: 'nearest' });
+  };
+  const filter = () => {
+    const q = input.value.trim().toLowerCase();
+    options.forEach((o) => (o.hidden = !!q && !o.textContent!.toLowerCase().includes(q)));
+    empty.hidden = visible().length > 0;
+    setActive(0);
+  };
+  const run = (o: HTMLLIElement | undefined) => {
+    if (!o) return;
+    dlg.close();
+    if (o.dataset.action === 'theme') { document.dispatchEvent(new Event('theme:toggle')); return; }
+    if (o.dataset.href) location.href = o.dataset.href;
+  };
+  const open = () => {
+    opener = document.activeElement as HTMLElement;
+    input.value = '';
+    filter();
+    dlg.showModal();
+    input.focus();
+  };
+
+  document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+  });
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(visible()[active]); }
+  });
+  options.forEach((o) => o.addEventListener('click', () => run(o)));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => opener?.focus());
+</script>
+
+<style>
+  .palette { padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); width: min(36rem, 92vw); margin-top: 12vh; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); }
+  .palette::backdrop { background: rgb(10 12 14 / 0.35); }
+  input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 1rem 1.1rem; font: inherit; font-size: 1.0625rem; color: var(--ink); }
+  input:focus { outline: none; }
+  ul { list-style: none; margin: 0; padding: 0.4rem; max-height: 50vh; overflow: auto; }
+  li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.75rem; border-radius: var(--radius); cursor: pointer; }
+  li[aria-selected='true'] { background: var(--accent-soft); }
+  li[hidden] { display: none; }
+  .hint { font: 0.75rem var(--font-mono); color: var(--ink-3); align-self: center; }
+  .empty { padding: 0.75rem 1.1rem; margin: 0; color: var(--ink-3); }
+  .foot { margin: 0; padding: 0.6rem 1.1rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--ink-3); }
+  kbd { font: 0.7rem var(--font-mono); border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3em; margin-right: 0.15em; }
+</style>

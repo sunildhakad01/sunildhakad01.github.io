@@ -1,0 +1,61 @@
+---
+import { publications, researchAreas, practice } from '../data/research';
+
+const STATUS = { published: 'Published', accepted: 'Accepted', 'under-review': 'Under review', preprint: 'Preprint' } as const;
+---
+
+<section id="research" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">03</span> Research</p>
+      <h2>Write down the threshold before you look at the result.</h2>
+      <p class="lede">Research areas, publications with their exact status, and the research habits that show up in my engineering — including the results that missed their targets.</p>
+    </div>
+
+    {publications.length > 0 && (
+      <ol class="pubs">
+        {publications.map((p) => (
+          <li>
+            <p class="label">{p.domain} · {p.year} · <span class:list={['pill', p.status]}>{STATUS[p.status]}</span></p>
+            <h3>{p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+            <p class="by">{p.authors} — <em>{p.venue}</em></p>
+            <p>{p.summary}</p>
+            {p.code && <p><a href={p.code}>Implementation →</a></p>}
+          </li>
+        ))}
+      </ol>
+    )}
+
+    <div class="cols">
+      <div>
+        <h3 class="sub">Areas</h3>
+        <ul class="areas">
+          {researchAreas.map((a) => <li><strong>{a.title}</strong><span>{a.text}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Practice, in public</h3>
+        <ul class="practice">
+          {practice.map((p) => <li><a href={p.href}><strong>{p.title}</strong></a><span>{p.text}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pubs { list-style: none; padding: 0; margin: 0 0 3.5rem; display: grid; gap: 2rem; }
+  .pubs li { border-top: 1px solid var(--line-strong); padding-top: 1.25rem; max-width: 52rem; }
+  .pubs h3 { font-size: var(--step-2); margin: 0.5rem 0; }
+  .pubs .by { color: var(--ink-2); font-size: 0.9375rem; }
+  .pill { padding: 0.1em 0.5em; border-radius: 3px; background: var(--surface-2); }
+  .pill.published { background: var(--accent-soft); color: var(--accent); }
+  .cols { display: grid; gap: 3rem; }
+  @media (min-width: 52rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sub { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 1rem; }
+  .areas, .practice { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  .areas li, .practice li { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .areas strong, .practice strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
+  .areas span, .practice span { color: var(--ink-2); font-size: 0.9375rem; }
+  .practice a { text-decoration: none; }
+</style>

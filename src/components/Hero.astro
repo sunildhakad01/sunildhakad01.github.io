@@ -1,0 +1,98 @@
+---
+import { profile } from '../data/profile';
+import { hasResume } from '../lib/site';
+
+// The loop the whole portfolio argues for: data and models become a system; the system produces evidence; evidence goes back into the models.
+const edges = [
+  { id: 'e1', d: 'M142 86 C 186 86, 186 160, 214 172' },
+  { id: 'e2', d: 'M142 294 C 186 294, 186 210, 214 196' },
+  { id: 'e3', d: 'M330 184 L 352 184' },
+  { id: 'e4', d: 'M412 212 C 412 320, 260 330, 144 304' },
+];
+---
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="label">{profile.roles.join(' · ')}</p>
+      <h1>{profile.headline} <span class="tail">{profile.headlineTail}</span></h1>
+      <p class="intro">{profile.intro}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#work">Explore selected work <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={profile.links.github}>GitHub</a>
+        {hasResume && <a class="btn" href={profile.resumePath} download>Resume (PDF)</a>}
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <figure class="graph" aria-labelledby="graph-cap">
+      <svg viewBox="0 0 480 360" role="img" aria-labelledby="graph-title graph-desc">
+        <title id="graph-title">How I work</title>
+        <desc id="graph-desc">Data and models flow into a system. The system produces evidence — evaluations and tests — which flows back to improve the models.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="arrowhead" /></marker>
+        </defs>
+        <g class="edges">
+          {edges.map((e) => <path id={e.id} d={e.d} marker-end="url(#arr)" class:list={['edge', { loop: e.id === 'e4' }]} />)}
+        </g>
+        <text class="edge-label" x="236" y="346">evaluate → improve</text>
+        <g class="pulses" aria-hidden="true">
+          {edges.map((e, i) => <circle r="3" class="pulse" style={`offset-path: path('${e.d}'); animation-delay: ${i * 0.9}s`} />)}
+        </g>
+
+        <g class="node">
+          <rect x="14" y="58" width="128" height="56" rx="6" />
+          <text x="28" y="82" class="n-title">Data</text>
+          <text x="28" y="100" class="n-sub">PostgreSQL · RLS</text>
+        </g>
+        <g class="node">
+          <rect x="14" y="266" width="128" height="56" rx="6" />
+          <text x="28" y="290" class="n-title">Models</text>
+          <text x="28" y="308" class="n-sub">PyTorch · RAG</text>
+        </g>
+        <g class="node core">
+          <rect x="214" y="148" width="116" height="72" rx="6" />
+          <text x="228" y="178" class="n-title">System</text>
+          <text x="228" y="198" class="n-sub">APIs · agents</text>
+        </g>
+        <g class="node out">
+          <rect x="352" y="156" width="120" height="56" rx="6" />
+          <text x="366" y="180" class="n-title">Evidence</text>
+          <text x="366" y="198" class="n-sub">evals · tests</text>
+        </g>
+      </svg>
+      <figcaption id="graph-cap" class="label">The loop every project on this site follows</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem); }
+  .grid { display: grid; gap: clamp(2.5rem, 6vw, 4rem); align-items: center; }
+  @media (min-width: 62rem) { .grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+  h1 { font-size: var(--step-4); font-weight: 400; letter-spacing: -0.025em; margin: 1.1rem 0 1.4rem; line-height: 1.02; }
+  .tail { color: var(--ink-3); font-style: italic; }
+  .intro { font-size: var(--step-1); line-height: 1.55; color: var(--ink-2); max-width: 40ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+  .graph { margin: 0; }
+  .graph svg { width: 100%; height: auto; overflow: visible; }
+  .graph figcaption { margin-top: 0.75rem; text-align: center; }
+  .edge { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
+  .edge.loop { stroke-dasharray: 4 5; stroke: var(--accent); opacity: 0.7; }
+  .arrowhead { fill: var(--line-strong); }
+  .edge-label { font: 11px var(--font-mono); fill: var(--accent); }
+  .node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
+  .node.core rect { stroke: var(--ink); stroke-width: 1.4; }
+  .node.out rect { fill: var(--accent-soft); stroke: var(--accent); }
+  .n-title { font: 500 15px var(--font-body); fill: var(--ink); }
+  .n-sub { font: 10.5px var(--font-mono); fill: var(--ink-3); }
+  .pulse { fill: var(--accent); offset-distance: 0%; opacity: 0; animation: travel 3.6s var(--ease) infinite; }
+  @keyframes travel {
+    0% { offset-distance: 0%; opacity: 0; }
+    12% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+</style>

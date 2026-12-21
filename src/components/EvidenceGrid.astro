@@ -1,0 +1,19 @@
+---
+import type { Evidence } from '../data/types';
+interface Props { items: Evidence[] }
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <div class="evidence" role="list" aria-label="Evidence">
+    {items.map((e) => (
+      <div role="listitem">
+        <span class="v">{e.value}</span>
+        <span class="l">{e.label}</span>
+        <span class:list={['s', { reported: e.reported }]}>
+          {e.reported ? 'Reported in ' : 'Source: '}<a href={e.source.href}>{e.source.text}</a>
+        </span>
+      </div>
+    ))}
+  </div>
+)}

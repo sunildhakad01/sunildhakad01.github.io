@@ -1,0 +1,50 @@
+---
+import { about, profile } from '../data/profile';
+import { hasResume } from '../lib/site';
+
+const contacts = [
+  profile.links.email && { label: 'Email', value: profile.links.email.replace('mailto:', ''), href: `mailto:${profile.links.email}` },
+  { label: 'GitHub', value: 'sunildhakad01', href: profile.links.github },
+  { label: 'LinkedIn', value: 'sunil-dhakad', href: profile.links.linkedin },
+  profile.links.scholar && { label: 'Google Scholar', value: 'Profile', href: profile.links.scholar },
+  profile.links.orcid && { label: 'ORCID', value: profile.links.orcid.split('/').pop(), href: profile.links.orcid },
+  hasResume && { label: 'Resume', value: 'PDF', href: profile.resumePath },
+].filter(Boolean) as { label: string; value: string; href: string }[];
+---
+
+<section id="about" class="section">
+  <div class="wrap grid">
+    <div>
+      <p class="label"><span class="n">05</span> About</p>
+      <h2>Why intelligent systems, and how I build them.</h2>
+    </div>
+    <div class="prose">
+      {about.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div class="wrap grid">
+    <div>
+      <p class="label"><span class="n">06</span> Contact</p>
+      <h2>Working on something where being wrong has a cost?</h2>
+    </div>
+    <ul class="links">
+      {contacts.map((c) => (
+        <li><span class="label">{c.label}</span><a href={c.href} rel={c.label === 'GitHub' || c.label === 'LinkedIn' ? 'me' : undefined}>{c.value} <span aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 2rem; }
+  @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4rem; } }
+  h2 { font-size: var(--step-3); margin-top: 0.75rem; max-width: 18ch; }
+  .prose p { font-size: 1.0938rem; color: var(--ink-2); }
+  .prose p:first-child { font-size: var(--step-1); color: var(--ink); font-family: var(--font-display); line-height: 1.45; }
+  .links { list-style: none; margin: 0; padding: 0; align-self: end; }
+  .links li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .links a { font: 400 var(--step-2)/1.2 var(--font-display); text-decoration: none; }
+</style>

@@ -1,0 +1,94 @@
+---
+import type { DiagramLayer } from '../data/types';
+interface Props { layers: DiagramLayer[]; title: string }
+const { layers, title } = Astro.props;
+const uid = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<figure class="its" data-its aria-labelledby={`${uid}-cap`}>
+  <div class="its-head">
+    <p class="label" id={`${uid}-cap`}>Inside the system · {title}</p>
+    <div class="tabs" role="tablist" aria-label="Architecture layers">
+      <button type="button" role="tab" aria-selected="true" data-layer="all" id={`${uid}-tab-all`}>All layers</button>
+      {layers.map((l) => <button type="button" role="tab" aria-selected="false" data-layer={l.id} id={`${uid}-tab-${l.id}`}>{l.name}</button>)}
+    </div>
+  </div>
+
+  <ol class="stack">
+    {layers.map((l, i) => (
+      <li class="layer" data-id={l.id}>
+        <div class="lh">
+          <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+          <div><strong>{l.name}</strong><span class="sum">{l.summary}</span></div>
+        </div>
+        <ul class="nodes">
+          {l.nodes.map((n) => (
+            <li>
+              <details>
+                <summary>{n.label}</summary>
+                <p>{n.detail}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
+        {i < layers.length - 1 && <span class="flow" aria-hidden="true" />}
+      </li>
+    ))}
+  </ol>
+  <p class="hint">Select a layer to focus it; open any component for what it does.</p>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-its]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const layers = [...root.querySelectorAll<HTMLElement>('.layer')];
+    const select = (t: HTMLButtonElement) => {
+      tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; });
+      const id = t.dataset.layer!;
+      root.classList.toggle('focused', id !== 'all');
+      layers.forEach((l) => {
+        const on = id === 'all' || l.dataset.id === id;
+        l.classList.toggle('on', on && id !== 'all');
+        l.querySelectorAll('details').forEach((d) => (d.open = id !== 'all' && on));
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = tabs[(i + d + tabs.length) % tabs.length];
+        n.focus();
+        select(n);
+      });
+    });
+  });
+</script>
+
+<style>
+  .its { margin: 2.5rem 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .its-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .tabs button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 0.35em 0.8em; font-size: 0.8125rem; cursor: pointer; color: var(--ink-2); }
+  .tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+  .layer { position: relative; display: grid; gap: 0.9rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease); }
+  @media (min-width: 52rem) { .layer { grid-template-columns: 16rem minmax(0, 1fr); align-items: start; } }
+  .focused .layer:not(.on) { opacity: 0.35; }
+  .layer.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .lh { display: flex; gap: 0.75rem; }
+  .idx { font: 0.75rem var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
+  .lh strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
+  .sum { display: block; font-size: 0.8438rem; color: var(--ink-3); line-height: 1.45; margin-top: 0.2rem; }
+  .nodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  summary { cursor: pointer; padding: 0.55rem 0.75rem; font: 500 0.875rem var(--font-mono); list-style: none; display: flex; justify-content: space-between; gap: 0.5rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--ink-3); }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 0; padding: 0 0.75rem 0.7rem; font-size: 0.8438rem; color: var(--ink-2); line-height: 1.5; }
+  .flow { position: absolute; left: 1.6rem; bottom: -1.4rem; width: 1px; height: 1.4rem; background: var(--line-strong); }
+  .hint { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--ink-3); }
+</style>

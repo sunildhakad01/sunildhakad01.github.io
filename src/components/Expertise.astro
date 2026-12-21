@@ -1,0 +1,122 @@
+---
+import { expertise, atlas } from '../data/expertise';
+import { curated, byId } from '../data/projects';
+
+const groups = [...new Set(atlas.map((a) => a.group))];
+---
+
+<section id="expertise" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">02</span> Expertise</p>
+      <h2>What I do, and where you can check it.</h2>
+      <p class="lede">No skill bars, no logo wall. Four areas of work, each tied to the projects that demonstrate it — and an atlas you can query.</p>
+    </div>
+
+    <div class="areas">
+      {expertise.map((e) => (
+        <article>
+          <h3>{e.title}</h3>
+          <p>{e.text}</p>
+          <p class="seen">Shown in {e.projects.map((id, i) => {
+            const p = byId(id);
+            return <>{i > 0 && (i === e.projects.length - 1 ? ' and ' : ', ')}<a href={p.caseStudy ? `/work/${p.id}` : p.repo}>{p.title}</a></>;
+          })}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="atlas" aria-labelledby="atlas-title">
+      <div class="atlas-head">
+        <h3 id="atlas-title">Engineering atlas</h3>
+        <p>Select a skill to see which projects demonstrate it.</p>
+      </div>
+      <div class="atlas-grid">
+        <div class="skills">
+          {groups.map((g) => (
+            <div class="group" role="group" aria-label={g}>
+              <p class="label">{g}</p>
+              <div class="chips">
+                {atlas.filter((a) => a.group === g).map((a) => (
+                  <button type="button" aria-pressed="false" data-skill={a.skill} data-projects={a.projects.join(' ')}>{a.skill}</button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <ol class="targets" aria-label="Projects">
+          {curated.map((p) => (
+            <li data-project={p.id}>
+              <a href={p.caseStudy ? `/work/${p.id}` : p.repo}>
+                <span class="t">{p.title}</span>
+                <span class="k">{p.kicker}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="result" aria-live="polite" data-atlas-result>Nothing selected.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('#expertise .atlas')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-skill]')];
+  const targets = [...root.querySelectorAll<HTMLLIElement>('[data-project]')];
+  const result = root.querySelector<HTMLElement>('[data-atlas-result]')!;
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const wasOn = b.getAttribute('aria-pressed') === 'true';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      if (wasOn) {
+        root.classList.remove('filtering');
+        targets.forEach((t) => t.classList.remove('hit'));
+        result.textContent = 'Nothing selected.';
+        return;
+      }
+      b.setAttribute('aria-pressed', 'true');
+      root.classList.add('filtering');
+      const ids = b.dataset.projects!.split(' ');
+      const names: string[] = [];
+      targets.forEach((t) => {
+        const hit = ids.includes(t.dataset.project!);
+        t.classList.toggle('hit', hit);
+        if (hit) names.push(t.querySelector('.t')!.textContent!);
+      });
+      result.textContent = `${b.dataset.skill}: shown in ${names.join(', ')}.`;
+    }),
+  );
+</script>
+
+<style>
+  .areas { display: grid; gap: 2rem 2.5rem; margin-bottom: clamp(3rem, 7vw, 5rem); }
+  @media (min-width: 48rem) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .areas article { border-top: 1px solid var(--line-strong); padding-top: 1.25rem; }
+  .areas h3 { font-size: var(--step-2); margin-bottom: 0.75rem; }
+  .areas p { color: var(--ink-2); font-size: 0.9875rem; }
+  .areas .seen { font-size: 0.875rem; color: var(--ink-3); margin: 0; }
+
+  .atlas { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: clamp(1.25rem, 3vw, 2rem); }
+  .atlas-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; margin-bottom: 1.5rem; }
+  .atlas-head h3 { font-size: var(--step-2); }
+  .atlas-head p { margin: 0; color: var(--ink-3); font-size: 0.9375rem; }
+  .atlas-grid { display: grid; gap: 2rem; }
+  @media (min-width: 60rem) { .atlas-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+  .skills { display: grid; gap: 1.1rem; }
+  .group .label { margin-bottom: 0.45rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .chips button {
+    padding: 0.35em 0.75em; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+    font-size: 0.8438rem; color: var(--ink-2); transition: all 0.15s var(--ease);
+  }
+  .chips button:hover { border-color: var(--line-strong); color: var(--ink); }
+  .chips button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .targets { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; align-content: start; }
+  .targets a { display: flex; flex-direction: column; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: all 0.2s var(--ease); background: var(--bg); }
+  .targets .t { font-weight: 600; }
+  .targets .k { font-size: 0.8125rem; color: var(--ink-3); }
+  .filtering .targets li:not(.hit) a { opacity: 0.35; }
+  .filtering .targets li.hit a { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .result { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--ink-3); }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found">
+  <div class="wrap nf">
+    <p class="label">404</p>
+    <h1>This page doesn’t exist.</h1>
+    <p>Try the <a href="/#work">selected work</a>, the <a href="/recruiter">recruiter view</a>, or press <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+  </div>
+</Base>
+
+<style>
+  .nf { padding-block: clamp(5rem, 15vw, 10rem); }
+  h1 { font-size: var(--step-4); margin: 1rem 0 1.5rem; }
+  kbd { font: 0.85em var(--font-mono); border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3em; }
+</style>
