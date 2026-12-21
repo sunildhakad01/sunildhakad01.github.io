@@ -29,7 +29,7 @@ Data files:
 | ORCID | 0009-0001-5793-9348 | pub.orcid.org | verified |
 | Google Scholar | user=pIGQTKoAAAAJ | Supplied by Sunil | stated (Scholar is not reachable from the build environment) |
 | Email | sunildhak3394@gmail.com | Supplied by Sunil, approved for public display | stated |
-| **LinkedIn** | Live site: `/in/sunil-dhakad-a57381311`. Brief: `/in/sunil-dhakad/` | — | **DISCREPANCY: which URL is current?** |
+| LinkedIn | linkedin.com/in/sunil-dhakad | Confirmed by Sunil, 21 Dec 2026 | stated |
 | Location | "India" (city not stated) | — | stated. Show a city or region? |
 | Languages | Hindi, English | Brief | stated |
 

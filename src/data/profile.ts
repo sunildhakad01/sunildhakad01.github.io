@@ -20,8 +20,7 @@ export const profile = {
     'Sunil Dhakad — AI/ML engineer, data scientist and software engineer. Retrieval and agentic systems, deep learning, applied research, writing and quantitative interests.',
   links: {
     github: 'https://github.com/sunildhakad01',
-    /** The brief gives linkedin.com/in/sunil-dhakad/; the earlier site uses this one. Confirm before switching. */
-    linkedin: 'https://www.linkedin.com/in/sunil-dhakad-a57381311',
+    linkedin: 'https://www.linkedin.com/in/sunil-dhakad',
     email: 'sunildhak3394@gmail.com' as string | null,
     scholar: 'https://scholar.google.com/citations?user=pIGQTKoAAAAJ' as string | null,
     orcid: 'https://orcid.org/0009-0001-5793-9348' as string | null,
