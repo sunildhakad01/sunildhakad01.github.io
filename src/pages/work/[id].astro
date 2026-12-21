@@ -40,6 +40,7 @@ const jsonLd = {
         <div><dt>My role</dt><dd>{entry.data.role}</dd></div>
         <div><dt>How it was built</dt><dd>{entry.data.collaboration}</dd></div>
         <div><dt>Source</dt><dd><a href={p.repo}>{p.repo.replace('https://', '')}</a></dd></div>
+        {p.demo && <div><dt>Live demo</dt><dd><a href={p.demo}>{p.demo.replace('https://', '').replace(/\/$/, '')}</a></dd></div>}
       </dl>
     </header>
 
@@ -68,6 +69,7 @@ const jsonLd = {
     </div>
 
     <footer class="wrap nextup no-print">
+      {p.demo && <a class="btn" href={p.demo}>Open the live demo</a>}
       <a class="btn" href={p.repo}>Read the source on GitHub</a>
       {next.id !== p.id && <a class="btn btn-primary" href={`/work/${next.id}/`}>Next: {next.title} <span class="arrow" aria-hidden="true">→</span></a>}
     </footer>
