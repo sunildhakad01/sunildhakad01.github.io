@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { curated } from '../../data/projects';
+import { CATEGORY_LABELS, type Category } from '../../data/types';
+
+// A filter is offered only when at least one project carries it.
+const cats = (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => curated.some((p) => p.categories.includes(c)));
+---
+
+<Base title="Project archive" description="Curated archive of Sunil Dhakad's projects in AI & ML, data science, software engineering, healthcare and quantitative finance.">
+  <div class="wrap page">
+    <header class="head">
+      <p class="label"><a href="/">Home</a> / Work</p>
+      <h1>Project archive</h1>
+      <p class="lede">Curated rather than complete: every public repository was scored, and only work with a substantial, checkable implementation is here. Prototypes are labelled as prototypes.</p>
+    </header>
+
+    <div class="filters no-print" role="group" aria-label="Filter projects by area">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{CATEGORY_LABELS[c]}</button>)}
+    </div>
+    <p class="count" aria-live="polite" data-count>{curated.length} projects</p>
+
+    <div class="grid">{curated.map((p) => <ProjectCard p={p} headingLevel="h2" />)}</div>
+
+    <aside class="note">
+      <h2 class="label">Not listed, on purpose</h2>
+      <p>Template repositories, empty repositories and early experiments are left out. AI-Vaidya is part of MediVault and is covered in its case study rather than as a separate project.</p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.grid > .card')];
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let n = 0;
+      cards.forEach((c) => {
+        const show = f === 'all' || c.dataset.cats!.split(' ').includes(f);
+        c.hidden = !show;
+        if (show) n++;
+      });
+      count.textContent = `${n} project${n === 1 ? '' : 's'}${f === 'all' ? '' : ` in ${b.textContent}`}`;
+    }),
+  );
+</script>
+
+<style>
+  .page { padding-block: clamp(2.5rem, 6vw, 4.5rem) 5rem; }
+  .head .label a { text-decoration: none; }
+  h1 { font-size: var(--step-4); letter-spacing: -0.025em; margin: 0.75rem 0 1rem; }
+  .lede { color: var(--ink-2); max-width: 60ch; font-size: var(--step-1); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 2rem; }
+  .filters button { padding: 0.45em 0.95em; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+  .filters button:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .count { font: 600 0.75rem var(--font-mono); color: var(--ink-3); margin: 1rem 0 2rem; }
+  .grid { display: grid; gap: 3rem 2.5rem; }
+  @media (min-width: 46rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 72rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .grid > :global([hidden]) { display: none; }
+  .note { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 60ch; color: var(--ink-2); font-size: 0.9375rem; }
+  .note h2 { margin-bottom: 0.5rem; }
+</style>

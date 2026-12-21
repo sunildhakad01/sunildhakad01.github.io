@@ -1,0 +1,45 @@
+---
+import { process, executionExamples } from '../data/life';
+import { shown, SHOW_PENDING } from '../lib/verify';
+const examples = shown(executionExamples);
+---
+
+<section id="planning" class="section" aria-labelledby="planning-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Planning & execution</p>
+      <h2 id="planning-title">From thought to execution.</h2>
+      <p class="lede">The same loop, whether the output is software, a paper or an event — shown here with real examples rather than adjectives.</p>
+    </div>
+    <ol class="loop" aria-label="Working process">
+      {process.map((p, i) => (
+        <li><span class="i">{i + 1}</span><strong>{p.step}</strong><span class="t">{p.text}</span></li>
+      ))}
+    </ol>
+    <div class="ex">
+      {examples.map((e) => (
+        <article class:list={[{ pending: SHOW_PENDING && e.verify === 'confirm' }]}>
+          <h3><a href={e.href}>{e.title}</a>{SHOW_PENDING && e.verify === 'confirm' && <span class="pending-tag">to confirm</span>}</h3>
+          <p><span class="label">Plan</span> {e.plan}</p>
+          <p><span class="label">Outcome</span> {e.outcome}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .loop { list-style: none; margin: 0 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0; counter-reset: s; border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; }
+  .loop li { padding: 1.25rem 1.1rem; display: grid; gap: 0.35rem; align-content: start; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; background: var(--surface); }
+  .loop li:nth-child(even) { background: var(--bg); }
+  .i { font: 600 0.75rem var(--font-mono); color: var(--accent); }
+  .loop strong { font: 400 var(--step-2)/1 var(--font-display); }
+  .t { font-size: 0.875rem; color: var(--ink-2); }
+  .ex { display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .ex { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ex article { border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+  .ex h3 { font-size: var(--step-1); font-family: var(--font-body); font-weight: 700; margin-bottom: 0.75rem; }
+  .ex h3 a { text-decoration: none; }
+  .ex p { font-size: 0.9375rem; color: var(--ink-2); }
+  .ex .label { display: block; margin-bottom: 0.2rem; }
+</style>

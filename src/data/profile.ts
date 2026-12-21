@@ -4,19 +4,24 @@
  */
 export const profile = {
   name: 'Sunil Dhakad',
+  initials: 'SD',
   role: 'AI/ML Engineer',
   roles: ['AI/ML Engineer', 'Data Scientist', 'Software Engineer'],
-  headline: 'I build intelligent systems',
-  headlineTail: '— and the evidence that they work.',
+  /** Secondary dimensions, in the order they appear in the identity section. */
+  dimensions: ['Applied AI researcher', 'Technical & creative writer', 'Editorial lead', 'Strategic planner', 'Market analyst'],
+  headline: 'Curiosity has many disciplines.',
+  headlineTail: 'Mine meet in intelligence.',
   intro:
-    'AI/ML engineer working across retrieval and agentic systems, secure data platforms and model evaluation. B.Tech in Artificial Intelligence & Data Science at MITS-DU, Gwalior, and co-founder of MediVault Technologies.',
+    'I build AI and data systems — retrieval, agents, deep learning — and measure whether they work. Around that sit research, writing and editing in Hindi and English, and a long interest in how markets behave.',
+  now: 'B.Tech, Artificial Intelligence & Data Science · MITS-DU, Gwalior',
+  honours: ['Reliance Foundation Scholar', 'Aspire Leaders Program, 2025'],
   location: 'India',
   description:
-    'Sunil Dhakad — AI/ML engineer building retrieval-augmented, agentic and data-intensive systems, with the evaluations to show they work.',
+    'Sunil Dhakad — AI/ML engineer, data scientist and software engineer. Retrieval and agentic systems, deep learning, applied research, writing and quantitative interests.',
   links: {
     github: 'https://github.com/sunildhakad01',
+    /** The brief gives linkedin.com/in/sunil-dhakad/; the earlier site uses this one. Confirm before switching. */
     linkedin: 'https://www.linkedin.com/in/sunil-dhakad-a57381311',
-    /** Set to a public professional address to show it. */
     email: 'sunildhak3394@gmail.com' as string | null,
     scholar: 'https://scholar.google.com/citations?user=pIGQTKoAAAAJ' as string | null,
     orcid: 'https://orcid.org/0009-0001-5793-9348' as string | null,
@@ -25,28 +30,14 @@ export const profile = {
   resumePath: '/resume.pdf',
 } as const;
 
+/**
+ * First person, facts only. Nothing here may claim more than the rest of the site shows.
+ * Paragraphs are short on purpose; each covers one side of the same habit.
+ */
 export const about = [
-  "I work on the part of AI systems that comes after the demo. A retrieval pipeline is only as good as its recall on questions it was not tuned for; an access-control rule is only real if the database enforces it; an assistant is only safe if the server, not the model, decides what it may do.",
-  "That shapes how I build. In MediVault the AI service cannot be reached without a short-lived token the API signs, and nothing identifiable leaves for a model provider. In Seva Setu the MCP servers have no route to the database at all, so an assistant can never do more than the web form allows. In both, the evaluations are written to fail — and the most useful number in MediVault's repository is the one that is below its target.",
-  "Research taught me to write down the baseline, the threshold and the result before arguing about the result. I bring that to engineering: every number on this site links to the file it comes from.",
-  "I want to work on systems where AI meets data people care about — health, public services, energy, finance — and where being wrong has a cost.",
+  "I finished school at Kautilya Education Academy in Shajapur before coming to Gwalior for a B.Tech in Artificial Intelligence & Data Science at MITS-DU, on a Reliance Foundation scholarship.",
+  "Most of my time goes into building AI systems — retrieval-augmented assistants, agents that use tools through MCP, deep-learning models — and into the less glamorous part: deciding in advance what would count as working, then measuring it on data the system was not tuned on.",
+  "My research runs on the same habit. I have co-authored two IEEE conference papers on energy systems — fault detection in microgrids and vehicle-to-grid scheduling.",
+  "Writing is the other half of the work. I edit and plan content for the university’s Hindi literary society, and I try to write case studies the way I would want to read them: the number, the threshold, and the file it came from.",
+  "I also follow the Indian markets closely. The tools I have built there are mostly about not fooling myself — out-of-sample tests, costs included, and an answer of “no trade” when the evidence is thin.",
 ];
-
-export const founder = {
-  company: 'MediVault Technologies Pvt. Ltd.',
-  role: 'Co-founder & CEO',
-  points: [
-    {
-      title: 'Problem to requirements',
-      text: 'Turned "patients carry paper files between clinics" into enforceable requirements: record-level consent, break-glass with review, an audit a patient can read.',
-    },
-    {
-      title: 'Architecture ownership',
-      text: 'Took the product from a blockchain prototype (archived) to a PostgreSQL design with row-level security, after an internal audit rated the prototype NO-GO at 18/100.',
-    },
-    {
-      title: 'Honest readiness',
-      text: 'Ran a TRL-4 validation campaign with written pass criteria — 12 of 13 items met on synthetic data — and published the one that failed.',
-    },
-  ],
-};

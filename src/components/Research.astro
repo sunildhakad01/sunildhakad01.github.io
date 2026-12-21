@@ -1,65 +1,32 @@
 ---
-import { publications, researchAreas, practice } from '../data/research';
+import { publications, researchAreas } from '../data/research';
 import { profile } from '../data/profile';
-
-const STATUS = { published: 'Published', accepted: 'Accepted', 'under-review': 'Under review', preprint: 'Preprint' } as const;
+import PubList from './PubList.astro';
 ---
 
-<section id="research" class="section">
+<section id="research" class="section tint" aria-labelledby="research-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label"><span class="n">03</span> Research</p>
-      <h2>Write down the threshold before you look at the result.</h2>
-      <p class="lede">Research areas, publications with their exact status, and the research habits that show up in my engineering — including the results that missed their targets.</p>
+      <p class="label">Research & publications</p>
+      <h2 id="research-title">Write down the threshold before you look at the result.</h2>
+      <p class="lede">Applied research in energy systems, as co-author of two IEEE conference papers. Each entry carries its exact status; accepted is never shown as published.</p>
     </div>
-
-    {publications.length > 0 && (
-      <ol class="pubs">
-        {publications.map((p) => (
-          <li>
-            <p class="label">{p.domain} · {p.year} · <span class:list={['pill', p.status]}>{STATUS[p.status]}</span></p>
-            <h3>{p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
-            <p class="by">{p.authors.split(profile.name).map((part, i) => <>{i > 0 && <strong>{profile.name}</strong>}{part}</>)} — <em>{p.venue}</em></p>
-            {p.summary && <p>{p.summary}</p>}
-            {p.doi && <p class="doi">DOI <a href={`https://doi.org/${p.doi}`}>{p.doi}</a></p>}
-            {p.code && <p><a href={p.code}>Implementation →</a></p>}
-          </li>
-        ))}
-      </ol>
-    )}
-
-    <div class="cols">
-      <div>
-        <h3 class="sub">Areas</h3>
-        <ul class="areas">
-          {researchAreas.map((a) => <li><strong>{a.title}</strong><span>{a.text}</span></li>)}
-        </ul>
-      </div>
-      <div>
-        <h3 class="sub">Practice, in public</h3>
-        <ul class="practice">
-          {practice.map((p) => <li><a href={p.href}><strong>{p.title}</strong></a><span>{p.text}</span></li>)}
-        </ul>
-      </div>
+    <PubList items={publications} />
+    <div class="areas">
+      {researchAreas.map((a) => <div><h3>{a.title}</h3><p>{a.text}</p></div>)}
     </div>
+    <p class="section-more">
+      <a class="btn" href="/research/">Research archive <span class="arrow" aria-hidden="true">→</span></a>
+      {profile.links.scholar && <a class="btn" href={profile.links.scholar}>Google Scholar</a>}
+      {profile.links.orcid && <a class="btn" href={profile.links.orcid}>ORCID</a>}
+    </p>
   </div>
 </section>
 
 <style>
-  .pubs { list-style: none; padding: 0; margin: 0 0 3.5rem; display: grid; gap: 2rem; }
-  .pubs li { border-top: 1px solid var(--line-strong); padding-top: 1.25rem; max-width: 52rem; }
-  .pubs h3 { font-size: var(--step-2); margin: 0.5rem 0; }
-  .pubs .by { color: var(--ink-2); font-size: 0.9375rem; }
-  .pubs .by strong { color: var(--ink); font-weight: 600; }
-  .doi { font: 0.8125rem var(--font-mono); color: var(--ink-3); margin: 0; }
-  .pill { padding: 0.1em 0.5em; border-radius: 3px; background: var(--surface-2); }
-  .pill.published { background: var(--accent-soft); color: var(--accent); }
-  .cols { display: grid; gap: 3rem; }
-  @media (min-width: 52rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .sub { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 1rem; }
-  .areas, .practice { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
-  .areas li, .practice li { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-  .areas strong, .practice strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
-  .areas span, .practice span { color: var(--ink-2); font-size: 0.9375rem; }
-  .practice a { text-decoration: none; }
+  .areas { display: grid; gap: 1.5rem 2.5rem; margin-top: 2.5rem; }
+  @media (min-width: 52rem) { .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .areas h3 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .areas p { font-size: 0.9375rem; color: var(--ink-2); margin: 0; }
+  .section-more { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 </style>

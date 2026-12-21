@@ -1,22 +1,26 @@
 ---
 import { profile } from '../data/profile';
+import Monogram from './Monogram.astro';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap row">
-    <p>© {year} {profile.name}. Every number on this site links to its source.</p>
+    <p class="sig"><Monogram size={22} /> © {year} {profile.name}. Every number on this site links to its source.</p>
     <p class="links">
       <a href={profile.links.github} rel="me">GitHub</a>
       <a href={profile.links.linkedin} rel="me">LinkedIn</a>
-      <a href="/recruiter">Recruiter view</a>
+      {profile.links.scholar && <a href={profile.links.scholar} rel="me">Scholar</a>}
+      {profile.links.orcid && <a href={profile.links.orcid} rel="me">ORCID</a>}
+      <a href="/recruiter/">Recruiter view</a>
     </p>
   </div>
 </footer>
 
 <style>
   .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; font-size: var(--step--1); color: var(--ink-3); }
-  .row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
   .row p { margin: 0; }
-  .links { display: flex; gap: 1.25rem; }
+  .sig { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 </style>

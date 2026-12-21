@@ -1,0 +1,93 @@
+---
+import { markets } from '../data/life';
+import { byId } from '../data/projects';
+
+// Illustrative candles from a fixed-seed random walk — a shape, not market data. Labelled as such.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+let price = 100;
+const candles = Array.from({ length: 34 }, (_, i) => {
+  const o = price;
+  const c = o + (rnd() - 0.48) * 6;
+  const h = Math.max(o, c) + rnd() * 3;
+  const l = Math.min(o, c) - rnd() * 3;
+  price = c;
+  return { i, o, c, h, l };
+});
+const lo = Math.min(...candles.map((k) => k.l)), hi = Math.max(...candles.map((k) => k.h));
+const W = 680, H = 220, pad = 14;
+const y = (v: number) => +(pad + ((hi - v) / (hi - lo)) * (H - 2 * pad)).toFixed(1);
+const x = (i: number) => +(20 + i * ((W - 40) / candles.length)).toFixed(1);
+const split = 23;
+const ma = candles.map((_, i) => {
+  const w = candles.slice(Math.max(0, i - 4), i + 1);
+  return `${i ? 'L' : 'M'}${x(i) + 4} ${y(w.reduce((s, k) => s + k.c, 0) / w.length)}`;
+}).join(' ');
+const tools = ['dhakad-trading', 'stockgyan'].map(byId);
+---
+
+<section id="markets" class="section tint" aria-labelledby="markets-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Markets & quantitative interests</p>
+      <h2 id="markets-title">Finding signal in the noise.</h2>
+      <p class="lede">I trade and study Indian equity markets, and I build tools to test ideas before trusting them. Markets are the easiest place to fool yourself with a good-looking number, which is exactly why they are good practice.</p>
+    </div>
+
+    <figure class="chart">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="mk-t">
+        <title id="mk-t">Illustrative candlestick chart split into an in-sample and an out-of-sample period. Generated shape, not market data.</title>
+        <rect class="oos" x={x(split) - 2} y="0" width={W - x(split) + 2} height={H} />
+        {candles.map((k) => (
+          <g class={k.c >= k.o ? 'up' : 'down'}>
+            <line x1={x(k.i) + 4} x2={x(k.i) + 4} y1={y(k.h)} y2={y(k.l)} />
+            <rect x={x(k.i)} y={Math.min(y(k.o), y(k.c))} width="8" height={Math.max(1.5, Math.abs(y(k.o) - y(k.c)))} />
+          </g>
+        ))}
+        <path class="ma" d={ma} />
+        <text x={x(split) + 6} y="16" class="lab">out-of-sample</text>
+        <text x="22" y="16" class="lab">in-sample</text>
+      </svg>
+      <figcaption>Illustrative shape from a seeded random walk — not market data, not a result. The shaded part is where a strategy is judged.</figcaption>
+    </figure>
+
+    <div class="cols">
+      <div>
+        <h3>Interests</h3>
+        <ul class="tags">{markets.interests.map((m) => <li>{m}</li>)}</ul>
+        <h3>Tools I have built</h3>
+        <ul class="tools">{tools.map((t) => <li><a href={t.repo}>{t.title}</a> — {t.oneLiner}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Rules I hold myself to</h3>
+        <dl class="rules">{markets.principles.map((p) => <div><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
+      </div>
+    </div>
+    <p class="disc">Personal interest and research only. I am not a registered investment adviser, nothing here is advice, and no trading returns are claimed.</p>
+  </div>
+</section>
+
+<style>
+  .chart { margin: 0 0 2.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1rem; }
+  .chart svg { width: 100%; height: auto; }
+  .oos { fill: var(--sage-soft); }
+  .up line, .up rect { stroke: var(--up); fill: var(--up); }
+  .down line { stroke: var(--down); }
+  .down rect { stroke: var(--down); fill: var(--bg); }
+  line { stroke-width: 1.2; }
+  .ma { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .lab { font: 600 8px var(--font-mono); fill: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+  figcaption { font-size: 0.8125rem; color: var(--ink-3); margin-top: 0.6rem; }
+  .cols { display: grid; gap: 2.5rem; }
+  @media (min-width: 52rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; } }
+  h3 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; margin: 0 0 0.75rem; }
+  .tags { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tags li { font-size: 0.8125rem; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.1em 0.7em; }
+  .tools { padding-left: 1.1rem; color: var(--ink-2); font-size: 0.9375rem; }
+  .tools li { margin-bottom: 0.5rem; }
+  .tools a { font-weight: 700; color: var(--ink); }
+  .rules { margin: 0; display: grid; gap: 1.1rem; }
+  .rules dt { font: 400 var(--step-1) var(--font-display); margin-bottom: 0.2rem; }
+  .rules dd { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+  .disc { margin-top: 2.5rem; font-size: 0.8125rem; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>

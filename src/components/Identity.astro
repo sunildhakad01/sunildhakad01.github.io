@@ -1,0 +1,111 @@
+---
+/**
+ * "Different disciplines. One way of thinking." Five dimensions on a pentagon, every pair joined:
+ * the point is the edges, not the vertices. The list is the real content; the graphic mirrors it.
+ * Hover or focus either one to light up that dimension's connections (CSS :has, no script).
+ */
+const dims = [
+  { id: 'build', name: 'Build', href: '#work', text: 'Artificial intelligence, machine learning, software engineering and the products around them.' },
+  { id: 'research', name: 'Research', href: '#research', text: 'Applied research, experiments with written pass criteria, and two IEEE conference papers.' },
+  { id: 'lead', name: 'Lead', href: '#leadership', text: 'Planning and running work with other people — from a product team to a literary society.' },
+  { id: 'write', name: 'Write', href: '#writing', text: 'Technical documentation, editorial direction and writing in Hindi and English.' },
+  { id: 'analyse', name: 'Analyse', href: '#markets', text: 'Data science, statistics, and a long interest in how markets behave.' },
+];
+const R = 120, C = 160;
+const pts = dims.map((_, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / dims.length;
+  return { x: +(C + R * Math.cos(a)).toFixed(1), y: +(C + R * Math.sin(a)).toFixed(1) };
+});
+const edges: { a: number; b: number }[] = [];
+for (let a = 0; a < dims.length; a++) for (let b = a + 1; b < dims.length; b++) edges.push({ a, b });
+const labelPos = pts.map((p) => {
+  const dx = p.x - C;
+  if (Math.abs(dx) < 10) return { x: p.x, y: p.y - 18, anchor: 'middle' };
+  if (p.y > C + 40) return { x: p.x, y: p.y + 28, anchor: 'middle' };
+  return dx > 0 ? { x: p.x + 16, y: p.y + 5, anchor: 'start' } : { x: p.x - 16, y: p.y + 5, anchor: 'end' };
+});
+---
+
+<section id="identity" class="section identity" aria-labelledby="identity-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label">Who I am</p>
+      <h2 id="identity-title">Different disciplines. One way of thinking.</h2>
+      <p class="lede">Engineering is the centre of my work. Around it are four habits that feed it: researching before claiming, leading the work, writing it down clearly, and analysing numbers as if money depended on them.</p>
+    </div>
+
+    <div class="layout">
+      <!-- Decorative mirror of the list beside it; the list is the accessible version. -->
+      <svg class="graph" viewBox="-70 -10 460 340" aria-hidden="true">
+        <circle class="orbit" cx={C} cy={C} r={R} />
+        <circle class="orbit inner" cx={C} cy={C} r={R * 0.42} />
+        {edges.map((e) => (
+          <line class:list={['edge', dims[e.a].id, dims[e.b].id]} x1={pts[e.a].x} y1={pts[e.a].y} x2={pts[e.b].x} y2={pts[e.b].y} />
+        ))}
+        {dims.map((d, i) => (
+          <a href={d.href} data-dim={d.id} tabindex="-1">
+            <circle class="node" cx={pts[i].x} cy={pts[i].y} r="9" />
+            <text class="lbl" x={labelPos[i].x} y={labelPos[i].y} text-anchor={labelPos[i].anchor}>{d.name}</text>
+          </a>
+        ))}
+        <circle class="core" cx={C} cy={C} r="4" />
+      </svg>
+
+      <ol class="dims">
+        {dims.map((d, i) => (
+          <li data-dim={d.id}>
+            <a href={d.href}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="nm">{d.name}</span>
+              <span class="tx">{d.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 56rem) { .layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+  .graph { width: min(100%, 26rem); margin-inline: auto; overflow: visible; }
+  .orbit { fill: none; stroke: var(--line); stroke-dasharray: 2 5; }
+  .orbit.inner { stroke: var(--sand); }
+  .edge { stroke: var(--line-strong); stroke-width: 1; transition: stroke var(--dur-2) var(--ease), stroke-width var(--dur-2) var(--ease), opacity var(--dur-2); }
+  .node { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; transition: fill var(--dur-1); }
+  .core { fill: var(--accent); }
+  .lbl { font: 600 13px var(--font-body); fill: var(--ink); }
+  .graph a { cursor: pointer; text-decoration: none; }
+  .graph a:hover .node, .graph a:focus-visible .node { fill: var(--accent); }
+  .graph a:focus-visible { outline: none; }
+  .graph a:focus-visible .lbl { text-decoration: underline; }
+
+  .dims { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .dims a { display: grid; grid-template-columns: 2.25rem 6.5rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 1rem 0.25rem; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color var(--dur-1); }
+  .dims a:hover, .dims a:focus-visible { background: var(--surface); color: inherit; }
+  .num { font: 600 0.75rem var(--font-mono); color: var(--ink-3); }
+  .nm { font: 400 var(--step-2)/1 var(--font-display); color: var(--accent); }
+  .tx { color: var(--ink-2); font-size: 0.9688rem; line-height: 1.5; }
+  @media (max-width: 34rem) { .dims a { grid-template-columns: 2rem minmax(0, 1fr); } .tx { grid-column: 2; } }
+
+  /* Light up one dimension's connections from either the list or the graph. */
+  .identity:has([data-dim]:is(:hover, :focus-within, :focus-visible)) .edge { opacity: 0.25; }
+  .identity:has([data-dim='build']:is(:hover, :focus-within, :focus-visible)) .edge.build,
+  .identity:has([data-dim='research']:is(:hover, :focus-within, :focus-visible)) .edge.research,
+  .identity:has([data-dim='lead']:is(:hover, :focus-within, :focus-visible)) .edge.lead,
+  .identity:has([data-dim='write']:is(:hover, :focus-within, :focus-visible)) .edge.write,
+  .identity:has([data-dim='analyse']:is(:hover, :focus-within, :focus-visible)) .edge.analyse { opacity: 1; stroke: var(--accent); stroke-width: 2; }
+  .identity:has(li[data-dim='build']:hover) a[data-dim='build'] .node,
+  .identity:has(li[data-dim='research']:hover) a[data-dim='research'] .node,
+  .identity:has(li[data-dim='lead']:hover) a[data-dim='lead'] .node,
+  .identity:has(li[data-dim='write']:hover) a[data-dim='write'] .node,
+  .identity:has(li[data-dim='analyse']:hover) a[data-dim='analyse'] .node { fill: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .edge { stroke-dasharray: 260; animation: link linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+      @keyframes link { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+    }
+  }
+</style>

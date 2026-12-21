@@ -1,51 +1,56 @@
 ---
-import { about, profile } from '../data/profile';
+import { profile, about } from '../data/profile';
+import { languages } from '../data/life';
 import { hasResume } from '../lib/site';
-
-const contacts = [
-  profile.links.email && { label: 'Email', value: profile.links.email.replace('mailto:', ''), href: `mailto:${profile.links.email}` },
-  { label: 'GitHub', value: 'sunildhakad01', href: profile.links.github },
-  { label: 'LinkedIn', value: 'sunil-dhakad', href: profile.links.linkedin },
-  profile.links.scholar && { label: 'Google Scholar', value: 'Profile', href: profile.links.scholar },
-  profile.links.orcid && { label: 'ORCID', value: profile.links.orcid.split('/').pop(), href: profile.links.orcid },
-  hasResume && { label: 'Resume', value: 'PDF', href: profile.resumePath },
-].filter(Boolean) as { label: string; value: string; href: string }[];
 ---
 
-<section id="about" class="section">
+<section id="about" class="section" aria-labelledby="about-title">
   <div class="wrap grid">
     <div>
-      <p class="label"><span class="n">05</span> About</p>
-      <h2>Why intelligent systems, and how I build them.</h2>
+      <p class="label">About</p>
+      <h2 id="about-title">The person behind the work.</h2>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+        <div><dt>Languages</dt><dd>{languages.join(', ')}</dd></div>
+        <div><dt>Studying</dt><dd>{profile.now}</dd></div>
+      </dl>
     </div>
-    <div class="prose">
-      {about.map((p) => <p>{p}</p>)}
-    </div>
+    <div class="prose bio">{about.map((p, i) => <p class:list={[{ first: i === 0 }]}>{p}</p>)}</div>
   </div>
 </section>
 
-<section id="contact" class="section contact">
-  <div class="wrap grid">
-    <div>
-      <p class="label"><span class="n">06</span> Contact</p>
-      <h2>Working on something where being wrong has a cost?</h2>
-    </div>
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h2 id="contact-title">Let’s talk about the problem first.</h2>
+    <p class="lede">Open to AI/ML, data science and software engineering roles, research collaborations and internships.</p>
+    {profile.links.email && <p class="mail"><a href={`mailto:${profile.links.email}`}>{profile.links.email}</a></p>}
     <ul class="links">
-      {contacts.map((c) => (
-        <li><span class="label">{c.label}</span><a href={c.href} rel={c.label === 'GitHub' || c.label === 'LinkedIn' ? 'me' : undefined}>{c.value} <span aria-hidden="true">↗</span></a></li>
-      ))}
+      <li><a href={profile.links.github} rel="me">GitHub</a></li>
+      <li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
+      {profile.links.scholar && <li><a href={profile.links.scholar} rel="me">Google Scholar</a></li>}
+      {profile.links.orcid && <li><a href={profile.links.orcid} rel="me">ORCID</a></li>}
+      {hasResume && <li><a href={profile.resumePath} download>Resume (PDF)</a></li>}
+      <li><a href="/recruiter/">Recruiter view</a></li>
     </ul>
   </div>
 </section>
 
 <style>
-  .grid { display: grid; gap: 2rem; }
-  @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4rem; } }
-  h2 { font-size: var(--step-3); margin-top: 0.75rem; max-width: 18ch; }
-  .prose p { font-size: 1.0938rem; color: var(--ink-2); }
-  .prose p:first-child { font-size: var(--step-1); color: var(--ink); font-family: var(--font-display); line-height: 1.45; }
-  .links { list-style: none; margin: 0; padding: 0; align-self: end; }
-  .links li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
-  @media (min-width: 36rem) { .links li { grid-template-columns: 9rem minmax(0, 1fr); gap: 0; } }
-  .links a { font: 400 var(--step-2)/1.2 var(--font-display); text-decoration: none; overflow-wrap: anywhere; }
+  .grid { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 56rem) { .grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+  h2 { font-size: var(--step-3); margin: 0.6rem 0 1.5rem; }
+  .facts { margin: 0; display: grid; gap: 0.9rem; }
+  .facts dt { font: 600 0.6875rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+  .facts dd { margin: 0.15rem 0 0; }
+  .bio p { color: var(--ink-2); }
+  .bio .first { font: 400 var(--step-2)/1.35 var(--font-display); color: var(--ink); }
+  .contact { background: var(--accent); color: var(--accent-ink); border-top: 0; }
+  .contact .label { color: color-mix(in srgb, var(--accent-ink) 75%, transparent); }
+  .contact h2 { font-size: var(--step-4); letter-spacing: -0.025em; max-width: 16ch; }
+  .contact .lede { max-width: 52ch; opacity: 0.9; }
+  .mail { font: 400 var(--step-2) var(--font-display); overflow-wrap: anywhere; margin: 1.5rem 0; }
+  .contact a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent-ink) 50%, transparent); }
+  .contact a:hover { text-decoration-color: currentColor; }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-weight: 600; }
 </style>

@@ -1,0 +1,50 @@
+---
+import type { Project } from '../data/types';
+import { CATEGORY_LABELS } from '../data/types';
+import { projectHref } from '../lib/site';
+import Thumb from './Thumb.astro';
+
+interface Props { p: Project; size?: 'lead' | 'standard' | 'compact'; headingLevel?: 'h3' | 'h2' }
+const { p, size = 'standard', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+
+<article class:list={['card', size]} data-cats={p.categories.join(' ')}>
+  {size !== 'compact' && <a class="pic" href={projectHref(p)} tabindex="-1" aria-hidden="true"><Thumb id={p.id} label={`${p.title} illustration`} /></a>}
+  <div class="body">
+    <p class="domain">{p.domain}</p>
+    <H class="title"><a href={projectHref(p)}>{p.title}</a></H>
+    <p class="one">{p.oneLiner}</p>
+    {p.result && <p class="result"><span aria-hidden="true">◆</span> {p.result}</p>}
+    {p.caveat && <p class="caveat">{p.caveat}</p>}
+    <ul class="tags" aria-label="Technologies">{p.tags.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+    <p class="links">
+      {p.caseStudy && <a class="textlink" href={`/work/${p.id}/`}>Case study <span aria-hidden="true">→</span></a>}
+      {p.demo && <a href={p.demo}>Live demo</a>}
+      <a href={p.repo}>GitHub<span class="sr-only"> repository for {p.title}</span></a>
+    </p>
+    <p class="sr-only">Categories: {p.categories.map((c) => CATEGORY_LABELS[c]).join(', ')}</p>
+  </div>
+</article>
+
+<style>
+  .card { display: grid; gap: 1.1rem; align-content: start; }
+  .pic { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+  .card:hover .pic { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 52rem) { .lead { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; } }
+  .domain { font: 600 0.6875rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+  .title { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); margin: 0 0 0.5rem; }
+  .lead .title { font-size: var(--step-3); }
+  .compact .title { font-size: var(--step-1); }
+  .title a { text-decoration: none; }
+  .one { color: var(--ink-2); margin-bottom: 0.75rem; max-width: 52ch; }
+  .compact .one { font-size: 0.9375rem; }
+  .result { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .result span { color: var(--accent); font-size: 0.7em; vertical-align: 0.15em; }
+  .caveat { font-size: 0.8125rem; color: var(--warn); margin-bottom: 0.75rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0; margin: 0 0 0.9rem; }
+  .tags li { font: 500 0.75rem/1.5 var(--font-body); color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.1em 0.6em; background: var(--surface); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9375rem; margin: 0; }
+  .compact { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+</style>

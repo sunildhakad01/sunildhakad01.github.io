@@ -5,12 +5,17 @@ import { hasResume } from '../lib/site';
 
 type Item = { label: string; hint: string; href?: string; action?: string };
 const items: Item[] = [
-  { label: 'Selected work', hint: 'Section', href: '/#work' },
-  ...projects.filter((p) => p.caseStudy).map((p) => ({ label: p.title, hint: 'Case study', href: `/work/${p.id}` })),
-  { label: 'Engineering atlas', hint: 'Skills → projects', href: '/#expertise' },
-  { label: 'Research', hint: 'Section', href: '/#research' },
+  { label: 'Project archive', hint: 'Page', href: '/work/' },
+  ...projects.filter((p) => p.caseStudy).map((p) => ({ label: p.title, hint: 'Case study', href: `/work/${p.id}/` })),
+  { label: 'Research & publications', hint: 'Page', href: '/research/' },
+  { label: 'Journey — education, experience, recognition', hint: 'Page', href: '/journey/' },
+  { label: 'Certifications', hint: 'Section', href: '/journey/#certifications' },
+  { label: 'Leadership', hint: 'Section', href: '/journey/#leadership' },
+  { label: 'Beyond work — writing, planning, markets', hint: 'Page', href: '/beyond/' },
+  { label: 'Markets & quantitative interests', hint: 'Section', href: '/beyond/#markets' },
+  { label: 'Engineering atlas', hint: 'Skills → evidence', href: '/#expertise' },
   { label: 'About', hint: 'Section', href: '/#about' },
-  { label: 'Recruiter view', hint: 'One-page summary', href: '/recruiter' },
+  { label: 'Recruiter view', hint: 'One-page summary', href: '/recruiter/' },
   ...(hasResume ? [{ label: 'Resume (PDF)', hint: 'Download', href: profile.resumePath }] : []),
   { label: 'GitHub', hint: 'External', href: profile.links.github },
   { label: 'LinkedIn', hint: 'External', href: profile.links.linkedin },

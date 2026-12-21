@@ -1,0 +1,123 @@
+# Content inventory — source of truth
+
+Every fact on the site comes from one of the data files below, and every entry carries a verification status.
+
+| Status | Meaning | On the live site? |
+|---|---|---|
+| **verified** | Checked against a public record: repository, ORCID or DOI | Yes |
+| **stated** | Stated by Sunil in writing (the redesign brief, which cites his resumes) | Yes |
+| **confirm** | Sunil asked for it to be confirmed, or sources disagree | **No.** It appears only in preview builds (`PUBLIC_SHOW_PENDING=1`), with an orange "to confirm" tag |
+
+A single field can also be pending (`pending: ['when']`). In that case the item is shown but that one field is hidden until confirmed.
+
+Data files:
+- `src/data/profile.ts`: identity, links, biography
+- `src/data/projects.ts`: projects
+- `src/data/research.ts`: publications
+- `src/data/life.ts`: education, recognition, certifications, experience, leadership, writing, planning, markets
+- `src/data/expertise.ts`: the atlas
+
+> **The three resumes named in the brief have not been supplied yet.** Every "stated" item below comes from the brief's own text, which quotes them. When the resumes arrive, each row is checked against them and its status updated.
+
+## 1. Identity and links
+
+| Item | Value | Source | Status |
+|---|---|---|---|
+| Name | Sunil Dhakad | GitHub, ORCID | verified |
+| Positioning | AI/ML Engineer · Data Scientist · Software Engineer | Brief | stated |
+| GitHub | github.com/sunildhakad01 | — | verified |
+| ORCID | 0009-0001-5793-9348 | pub.orcid.org | verified |
+| Google Scholar | user=pIGQTKoAAAAJ | Supplied by Sunil | stated (Scholar is not reachable from the build environment) |
+| Email | sunildhak3394@gmail.com | Supplied by Sunil, approved for public display | stated |
+| **LinkedIn** | Live site: `/in/sunil-dhakad-a57381311`. Brief: `/in/sunil-dhakad/` | — | **DISCREPANCY: which URL is current?** |
+| Location | "India" (city not stated) | — | stated. Show a city or region? |
+| Languages | Hindi, English | Brief | stated |
+
+## 2. Education
+
+| Stage | Institution | Board | Score | Years | Status |
+|---|---|---|---|---|---|
+| Class X | Kautilya Education Academy, Shajapur | CBSE | 95% | **year to confirm** | stated; year pending |
+| Class XII | Kautilya Education Academy, Shajapur | CBSE | 91.33% | 2023 | stated; **stream/subjects to confirm** |
+| B.Tech, AI & Data Science | Madhav Institute of Technology & Science (Deemed University), Gwalior | — | **CGPA 7.8 / 10, to confirm** | 2023–2027 | stated; CGPA pending |
+| Coursework (10 subjects in brief) | — | — | — | — | **confirm against transcript** |
+
+## 3. Scholarships and recognition
+
+| Item | Details | Status |
+|---|---|---|
+| Reliance Foundation Undergraduate Scholarship | 2023–2027 | stated. No official link added: the programme site could not be checked from here |
+| Aspire Leaders Program | 2025, completed with certificate | stated. **Designation: "Alumnus" (brief) or "Participant" (earlier site)?** |
+| AIFEST, Chandigarh University | MediVault in top 30 of 500+ teams | stated. **Year missing** |
+| WitchHunt AI Hackathon | Finalist | **confirm**: event date, ranking, evidence |
+
+## 4. Certifications
+
+| Course | Issuer | Length | Dates | Result | Status |
+|---|---|---|---|---|---|
+| Business Intelligence & Analytics | NPTEL · IIT Madras | 12 weeks | Jan–Apr 2026 | Elite + Silver, 82% | stated |
+| Business Analytics & Data Mining Modeling using R (Part II) | NPTEL · IIT Roorkee | 4 weeks | **Jul–Aug 2025, to confirm against certificate** | Elite, 73% | stated; date pending |
+| Aspire Leaders Program certificate | Aspire Institute | Programme | 2025 | Completed | stated |
+
+No credential IDs or certificate images are published. If you send certificates, IDs stay off the site; only a public verification link, if you approve one, would be added.
+
+## 5. Publications
+
+| Title | Venue | Status | Source | Site |
+|---|---|---|---|---|
+| AI-Based Fault Detection and Feature Selection for Reliable Operation of PV-Based Industrial Microgrids | IEEE SEFET 2026 | Published · DOI 10.1109/SEFET69291.2026.11687182 | ORCID | verified, shown |
+| Resilient IoT V2G Architecture with Degradation-Aware Scheduling and Intermittent Connectivity Support | IEEE RESEM 2026 | Published · DOI 10.1109/RESEM70152.2026.11721690 | ORCID | verified, shown |
+| Consent-Gated Retrieval for Clinical RAG: Version-Aware Authorization and Revocation on Permissioned Blockchain | ICADCML 2027 | **Accepted (per resume)**. Has it changed? | Brief | **confirm**: authors, status, link |
+| MediVault: A Cyber-Resilient Blockchain and AI Framework for Secure Healthcare IoT and Digital Twin Ecosystems | CRC Press / Taylor & Francis, book chapter, first author | **Unknown**: book title, editors, year, DOI or ISBN | Brief | **confirm** |
+
+The two IEEE titles match their DOIs as listed in ORCID. They were not opened on IEEE Xplore, which is not reachable from here.
+
+## 6. Experience
+
+| Role | Organisation | Dates | Status |
+|---|---|---|---|
+| Co-founder & CEO (shown once, in Experience only) | MediVault Technologies Pvt. Ltd. | **to add** | stated |
+| Data Analytics Intern | iStudio | — | **confirm**: everything (brief says "to verify") |
+| Research / technical intern | NIT Calicut | — | **confirm**: everything |
+
+## 7. Leadership and campus
+
+| Role | Organisation | Status |
+|---|---|---|
+| Head of Content & Editing | Hindi Samiti, MITS-DU | stated. **Duration, and events (Tulsi Mahotsav, Sham-e-Ulfat, MITS Chaupal) with dates and your role: to confirm** |
+| Exact designation? | Finance Club, MITS-DU | **confirm**, including the StockGro initiative and your role in it |
+| Participant? | Yuva Sangam | **confirm** |
+| Participant? | Youth Parliament | **confirm** |
+| Participant? | Viksit Bharat Young Leaders Dialogue | **confirm** |
+| Head Boy | Kautilya Education Academy | **confirm**: years |
+
+## 8. Projects (from the repository audit)
+
+| Rank | Project | Home slot | Why here |
+|---|---|---|---|
+| 1 | Seva Setu | Lead flagship | Agentic AI, live deployment, 31/31 scenarios and 159/159 checks: the strongest verified result on a running system |
+| 2 | MediVault | Flagship | Deepest engineering. Kept proportionate: technical framing only, no company content |
+| 3 | Image captioning | Flagship | The clearest end-to-end deep-learning work |
+| 4 | Dhakad Pro Trading | Archive + Markets | Quant tooling. No returns claimed |
+| 5 | Somato3D | Archive | Range: WebGL, health education |
+| 6 | StockGyan AI | Archive + Markets | **Labelled as an interface prototype.** Its README claims ML forecasts, but the code generates prices and forecasts with `Math.random()` (`src/data/stocks.ts`) |
+| — | AI-Vaidya | — | Not a separate repository. It is `services/ai-vaidya` inside MediVault, so it is covered there |
+
+Not shown: eshare-grid-connect and sun-spark-trade (template placeholder READMEs), MediVault-old (archived predecessor), BHR-001, miva, nextjs-boilerplate, LoginSystemProject (empty).
+
+## 9. Skills in the brief that have no evidence yet
+
+The atlas lists only skills backed by a project, paper, course or role. These are held back until there is something to point to:
+
+scikit-learn (listed in a requirements file but never imported), NLP as a separate skill, Java, C++, Express, MySQL, MongoDB, Power BI, Microsoft Excel, data governance.
+
+Send a project, course or certificate for any of these and they go back in.
+
+## 10. Removed under the revised instructions
+
+- The founder section ("From an idea to an institution").
+- The `worksFor` MediVault entry in structured data.
+- MediVault journey milestones.
+- Company wording in the biography.
+- The founder claims in the case-study front matter. "Co-founder and lead engineer" is now "Lead engineer".
+- DPIIT, MSME, Startup India, incorporation, funding, incubation, pilots and customers. None of these appear anywhere.

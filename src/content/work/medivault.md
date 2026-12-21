@@ -2,7 +2,7 @@
 project: medivault
 description: How MediVault went from a blockchain prototype rated NO-GO to a lab-validated health-records platform with consent enforced in the database and an AI assistant behind signed tokens.
 overview: MediVault gives each patient one record across clinics, lets them grant and revoke access record by record, and gives clinicians an AI assistant that only sees what consent allows. I rebuilt it from a prototype an internal audit rated NO-GO (18/100) into a platform that met 12 of 13 TRL-4 validation items on synthetic data — and I publish the item it failed.
-role: Co-founder and lead engineer. Architecture, implementation, validation design. All 200 commits in the public repository are mine.
+role: Lead engineer. Architecture, implementation, validation design. All 200 commits in the public repository are mine.
 collaboration: I use AI coding agents under written rules (AGENTS.md in the repository); the phase gates, pass criteria and decision log are mine.
 updated: 2026-12-21
 ---
@@ -72,4 +72,4 @@ Three of those rows are failures, and they are the most useful rows in the table
 
 ## Next
 
-Retrain the embedder after clinical review; measure the model escalation layer; load ICD-10 / SNOMED CT; run the CI workflows on GitHub; complete the history purge after credential rotation.
+Retrain the embedder after clinical review; measure the model escalation layer; load ICD-10 / SNOMED CT; run the CI workflows on GitHub.
