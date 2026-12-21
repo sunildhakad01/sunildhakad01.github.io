@@ -34,7 +34,7 @@ for (const { from, href } of links) {
   if (hash && target.endsWith('/') && !ids.get(target)?.has(hash)) broken.push(`${from} → ${href} (missing #${hash})`);
 }
 
-const skip = (u) => /\/\/localhost|sunildhakad01\.github\.io|linkedin\.com/.test(u); // own domain (not deployed yet); LinkedIn blocks bots
+const skip = (u) => /\/\/localhost|sunildhakad01\.github\.io|linkedin\.com|scholar\.google\.com/.test(u); // own domain; LinkedIn and Google Scholar block bots
 const results = await Promise.all([...external].map(async ([url, from]) => {
   if (skip(url)) return { url, from, status: 'skipped' };
   try {

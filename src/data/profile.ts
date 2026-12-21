@@ -17,9 +17,9 @@ export const profile = {
     github: 'https://github.com/sunildhakad01',
     linkedin: 'https://www.linkedin.com/in/sunil-dhakad-a57381311',
     /** Set to a public professional address to show it. */
-    email: null as string | null,
-    scholar: null as string | null,
-    orcid: null as string | null,
+    email: 'sunildhak3394@gmail.com' as string | null,
+    scholar: 'https://scholar.google.com/citations?user=pIGQTKoAAAAJ' as string | null,
+    orcid: 'https://orcid.org/0009-0001-5793-9348' as string | null,
   },
   /** Put the PDF at public/resume.pdf; the link appears only when the file exists. */
   resumePath: '/resume.pdf',
