@@ -98,9 +98,10 @@ The two IEEE titles match their DOIs as listed in ORCID. They were not opened on
 | 1 | Seva Setu | Lead flagship | Agentic AI, live deployment, 31/31 scenarios and 159/159 checks: the strongest verified result on a running system |
 | 2 | MediVault | Flagship | Deepest engineering. Kept proportionate: technical framing only, no company content |
 | 3 | Image captioning | Flagship | The clearest end-to-end deep-learning work |
-| 4 | Dhakad Pro Trading | Archive + Markets | Quant tooling. No returns claimed |
-| 5 | Somato3D | Archive | Range: WebGL, health education |
-| 6 | StockGyan AI | Archive + Markets | **Labelled as an interface prototype.** Its README claims ML forecasts, but the code generates prices and forecasts with `Math.random()` (`src/data/stocks.ts`) |
+| 4 | EpiSense | Archive | Forecasting with a measured gain over a baseline (`results/metrics.csv`) and a live demo. The card says the gain comes from 2024 and that data ends in December 2025 |
+| 5 | Dhakad Pro Trading | Archive + Markets | Quant tooling. No returns claimed |
+| 6 | Somato3D | Archive | Range: WebGL, health education |
+| 7 | StockGyan AI | Archive + Markets | **Labelled as an interface prototype.** Its README claims ML forecasts, but the code generates prices and forecasts with `Math.random()` (`src/data/stocks.ts`) |
 | — | AI-Vaidya | — | Not a separate repository. It is `services/ai-vaidya` inside MediVault, so it is covered there |
 
 Not shown: eshare-grid-connect and sun-spark-trade (template placeholder READMEs), MediVault-old (archived predecessor), BHR-001, miva, nextjs-boilerplate, LoginSystemProject (empty).

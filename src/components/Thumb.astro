@@ -36,6 +36,16 @@ const { id, label } = Astro.props;
       <text x="230" y="134" class="t" text-anchor="middle">w₁ → w₂ → … → wₙ</text>
     </g>
   )}
+  {id === 'episense' && (
+    <g>
+      <path class="grid" d="M30 40 H290 M30 90 H290 M30 140 H290" />
+      <path class="s" d="M30 128 L50 122 L70 96 L90 58 L110 72 L130 104 L150 124 L170 118 L190 88 L210 50" />
+      <path class="a dash" d="M210 50 L250 74" />
+      <path class="a" d="M250 48 V104 M244 48 H256 M244 104 H256" />
+      <circle class="a fill" cx="250" cy="74" r="6" />
+      <path class="wall" d="M222 30 V150" /><text x="228" y="160" class="t">next month →</text>
+    </g>
+  )}
   {id === 'dhakad-trading' && (
     <g>
       <path class="grid" d="M30 40 H290 M30 90 H290 M30 140 H290" />

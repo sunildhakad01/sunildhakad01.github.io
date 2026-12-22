@@ -14,12 +14,13 @@ export const targets = [
 ];
 
 export const atlas: { skill: string; group: string; targets: string[] }[] = [
-  { skill: 'Python', group: 'AI & machine learning', targets: ['image-captioning', 'seva-setu', 'dhakad-trading', 'medivault'] },
+  { skill: 'Python', group: 'AI & machine learning', targets: ['image-captioning', 'seva-setu', 'episense', 'dhakad-trading', 'medivault'] },
   { skill: 'PyTorch', group: 'AI & machine learning', targets: ['image-captioning'] },
   { skill: 'Deep learning (CNN / RNN)', group: 'AI & machine learning', targets: ['image-captioning'] },
   { skill: 'Computer vision · OpenCV', group: 'AI & machine learning', targets: ['image-captioning', 'certs'] },
   { skill: 'NLP (deep learning)', group: 'AI & machine learning', targets: ['image-captioning', 'certs'] },
-  { skill: 'Model evaluation', group: 'AI & machine learning', targets: ['image-captioning', 'medivault', 'seva-setu'] },
+  { skill: 'Model evaluation', group: 'AI & machine learning', targets: ['image-captioning', 'episense', 'medivault', 'seva-setu'] },
+  { skill: 'Gradient boosting (XGBoost)', group: 'AI & machine learning', targets: ['episense'] },
   { skill: 'Feature selection', group: 'AI & machine learning', targets: ['papers'] },
 
   { skill: 'RAG', group: 'Generative & agentic AI', targets: ['medivault'] },
@@ -29,12 +30,12 @@ export const atlas: { skill: string; group: string; targets: string[] }[] = [
   { skill: 'LLM safety guards', group: 'Generative & agentic AI', targets: ['medivault', 'seva-setu'] },
   { skill: 'Agent evaluation', group: 'Generative & agentic AI', targets: ['seva-setu'] },
 
-  { skill: 'pandas / NumPy', group: 'Data science & analytics', targets: ['dhakad-trading', 'image-captioning'] },
-  { skill: 'Time-series & backtesting', group: 'Data science & analytics', targets: ['dhakad-trading'] },
+  { skill: 'pandas / NumPy', group: 'Data science & analytics', targets: ['episense', 'dhakad-trading', 'image-captioning'] },
+  { skill: 'Time-series & backtesting', group: 'Data science & analytics', targets: ['episense', 'dhakad-trading'] },
   { skill: 'R', group: 'Data science & analytics', targets: ['certs'] },
   { skill: 'Business intelligence', group: 'Data science & analytics', targets: ['certs'] },
   { skill: 'AI for economics', group: 'Data science & analytics', targets: ['certs'] },
-  { skill: 'Data visualisation', group: 'Data science & analytics', targets: ['stockgyan', 'dhakad-trading'] },
+  { skill: 'Data visualisation', group: 'Data science & analytics', targets: ['episense', 'stockgyan', 'dhakad-trading'] },
 
   { skill: 'TypeScript / Node.js', group: 'Software engineering', targets: ['medivault'] },
   { skill: 'React / Next.js', group: 'Software engineering', targets: ['medivault', 'stockgyan'] },
