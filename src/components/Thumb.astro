@@ -36,6 +36,15 @@ const { id, label } = Astro.props;
       <text x="230" y="134" class="t" text-anchor="middle">w₁ → w₂ → … → wₙ</text>
     </g>
   )}
+  {id === 'sentinel' && (
+    <g>
+      <path class="grid" d="M30 40 H290 M30 90 H290 M30 140 H290" />
+      <path class="s" d="M30 54 L60 50 L90 56 L120 51 L150 54 L172 112 L200 130 L230 127 L260 132 L290 129" />
+      <path class="a" d="M150 54 L172 104 L194 88 L220 74 L250 68 L290 65" />
+      <circle class="a fill" cx="290" cy="65" r="5" />
+      <path class="wall" d="M150 30 V150" /><text x="156" y="160" class="t">drift →</text>
+    </g>
+  )}
   {id === 'episense' && (
     <g>
       <path class="grid" d="M30 40 H290 M30 90 H290 M30 140 H290" />

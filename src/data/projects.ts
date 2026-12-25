@@ -4,6 +4,7 @@ const GH = 'https://github.com/sunildhakad01';
 const MV = `${GH}/MediVault-AI-Integrated-health/blob/main`;
 const SS = `${GH}/sewasetu-assistant/blob/main`;
 const IC = `${GH}/Automatic_image_captioning_project_CNN_LSTM/blob/main`;
+const SN = `${GH}/SentiNel/blob/main`;
 
 /**
  * Curated, not chronological. Order and selection come from the weighted scoring in the audit report.
@@ -195,6 +196,39 @@ export const projects: Project[] = [
     caseStudy: true,
   },
   {
+    id: 'sentinel',
+    title: 'SentiNel',
+    kicker: 'Online learning · Concept drift · Fraud detection',
+    oneLiner: 'A fraud detection system that keeps learning when fraud patterns change, compared live with a model that does not.',
+    problem:
+      'Fraudsters change tactics, and a model trained on old fraud quietly stops working. The labels that would reveal it arrive late.',
+    built:
+      'An XGBoost champion combined with online learners, drift detectors that watch delayed labels, and a champion–challenger check that every retrained model must pass. The dashboard runs the real Python models in the browser, without a server.',
+    why: 'It treats a model as something that ages, and measures what adapting gains and where it costs more.',
+    complexity: [
+      'Score first, learn later: no component sees a label before its simulated arrival time',
+      'Benchmark of eight systems in seven scenarios over five held-out seeds (280 runs), with ablations',
+      'A retrained model replaces the champion only if it wins on held-out data',
+      'One Python package runs in the browser (Pyodide), in a FastAPI service and in GitHub Actions',
+    ],
+    stack: ['Python', 'XGBoost', 'River', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Pyodide', 'Docker', 'GitHub Actions'],
+    categories: ['ai-ml', 'data', 'software'],
+    evidence: [
+      { value: '0.434', label: 'PR-AUC after sudden drift, against 0.093 for a frozen XGBoost model', source: { text: 'technical_report.md', href: `${SN}/docs/technical_report.md` } },
+      { value: '−19 %', label: 'simulated cost after sudden drift, against the frozen model', source: { text: 'technical_report.md', href: `${SN}/docs/technical_report.md` } },
+    ],
+    status: 'Live demo · research prototype on simulated payments',
+    domain: 'Fraud detection · Online learning',
+    tags: ['Python', 'XGBoost', 'Online learning', 'Drift detection', 'React'],
+    result: 'PR-AUC of 0.434 after sudden drift, against 0.093 for a frozen model',
+    caveat: 'Simulated payments and costs. Most of the gain comes from online learning, and with recurring drift it cost 7 % more than the frozen model.',
+    repo: `${GH}/SentiNel`,
+    demo: 'https://sunildhakad01.github.io/SentiNel/',
+    rank: 4,
+    tier: 'supporting',
+    caseStudy: false,
+  },
+  {
     id: 'episense',
     title: 'EpiSense',
     kicker: 'Time-series forecasting · Public health',
@@ -223,7 +257,7 @@ export const projects: Project[] = [
     caveat: 'The gain comes from 2024; in 2025 the baseline had slightly lower RMSE. Data ends in December 2025.',
     repo: `${GH}/EpiSense`,
     demo: 'https://sunildhakad01-episense-app-q7mhup.streamlit.app/',
-    rank: 4,
+    rank: 5,
     tier: 'supporting',
     caseStudy: false,
   },
@@ -251,7 +285,7 @@ export const projects: Project[] = [
     tags: ['Python', 'FastAPI', 'pandas', 'Options analytics', 'Walk-forward tests'],
     caveat: 'No returns are claimed; live order placement is off by default.',
     repo: `${GH}/Dhakad-trading`,
-    rank: 5,
+    rank: 6,
     tier: 'supporting',
     caseStudy: false,
   },
@@ -273,7 +307,7 @@ export const projects: Project[] = [
     tags: ['Three.js', 'WebGL 2', 'JavaScript', 'Vite'],
     repo: `${GH}/Somato3D`,
     demo: 'https://sunildhakad01.github.io/Somato3D/',
-    rank: 6,
+    rank: 7,
     tier: 'range',
     caseStudy: false,
   },
@@ -295,7 +329,7 @@ export const projects: Project[] = [
     caveat: 'In the current code, prices and forecasts are generated with Math.random() — illustrative only, not predictions.',
     repo: `${GH}/StockGyan--Stock-price-prediction-using-ML`,
     demo: 'https://sunildhakad01.github.io/StockGyan--Stock-price-prediction-using-ML/',
-    rank: 7,
+    rank: 8,
     tier: 'range',
     caseStudy: false,
   },
