@@ -5,6 +5,7 @@ const MV = `${GH}/MediVault-AI-Integrated-health/blob/main`;
 const SS = `${GH}/sewasetu-assistant/blob/main`;
 const IC = `${GH}/Automatic_image_captioning_project_CNN_LSTM/blob/main`;
 const SN = `${GH}/SentiNel/blob/main`;
+const PM = `${GH}/PharMatrix/blob/main`;
 
 /**
  * Curated, not chronological. Order and selection come from the weighted scoring in the audit report.
@@ -196,6 +197,42 @@ export const projects: Project[] = [
     caseStudy: true,
   },
   {
+    id: 'pharmatrix',
+    title: 'PharMatrix',
+    kicker: 'Knowledge graphs · Graph neural networks · Drug safety',
+    oneLiner: 'A drug-drug interaction predictor over a biomedical knowledge graph, whose trained model runs entirely in the browser.',
+    problem:
+      'Interaction catalogues are incomplete, and no trial tests every pair a patient might be prescribed. Published models report high accuracy on this task, but much of that number comes from how the test set is built rather than from biology.',
+    built:
+      'A relational graph neural network over the redistributable half of Hetionet, with labels from DrugCentral. Classical baselines are implemented first under identical protocols, and the trained decoder is exported to ONNX and served from a static site with no backend.',
+    why: 'It measures the shortcuts that make this task look easier than it is, and publishes them next to the headline number instead of behind it.',
+    complexity: [
+      'Degree-aware negative sampling, because drug degree alone reaches 0.9229 AUROC under the usual uniform sampling',
+      'Drug-disjoint splits with canonicalised pairs; no test edge reaches the encoder',
+      'Per-element licence filtering: 51.7 % of Hetionet is redistributable, and only that part is trained on',
+      'Python-to-browser numerical parity verified to 1.9e-06 before any release, in a real browser in CI',
+      'Byte-identical model exports from a seed, and a technical report generated from the results files',
+    ],
+    stack: ['Python', 'PyTorch', 'RDKit', 'scikit-learn', 'XGBoost', 'ONNX Runtime Web', 'React', 'TypeScript', 'Vite', 'Playwright', 'GitHub Actions'],
+    categories: ['ai-ml', 'health', 'research'],
+    evidence: [
+      { value: '0.9621', label: 'AUROC on held-out pairs with degree-aware negatives, against 0.9343 for the best classical baseline', source: { text: 'technical_report.md', href: `${PM}/docs/technical_report.md` } },
+      { value: '0.9229', label: 'AUROC from drug degree alone, under the sampling this literature usually reports', source: { text: 'baseline_findings.md', href: `${PM}/docs/baseline_findings.md` } },
+      { value: '0.076', label: 'Spearman correlation between the graph evidence shown to a reader and the model’s own ranking', source: { text: 'explainability_findings.md', href: `${PM}/docs/explainability_findings.md` } },
+      { value: '4.87 %', label: 'of possible drug pairs carry a label, against 50 % in the evaluation folds', source: { text: 'calibration_findings.md', href: `${PM}/docs/calibration_findings.md` } },
+    ],
+    status: 'Live demo · research platform, not a clinical tool',
+    domain: 'Drug safety · Graph machine learning',
+    tags: ['PyTorch', 'Knowledge graph', 'R-GCN', 'ONNX Runtime Web', 'React'],
+    result: 'AUROC of 0.9621, against 0.9343 for the best classical baseline',
+    caveat: 'Labels are class-level rules, 40.5 % confirmed by curated pairs. Drug degree alone scores 0.9229, and the model does not generalise to drugs it has not seen.',
+    repo: `${GH}/PharMatrix`,
+    demo: 'https://sunildhakad01.github.io/PharMatrix/',
+    rank: 4,
+    tier: 'supporting',
+    caseStudy: false,
+  },
+  {
     id: 'sentinel',
     title: 'SentiNel',
     kicker: 'Online learning · Concept drift · Fraud detection',
@@ -224,7 +261,7 @@ export const projects: Project[] = [
     caveat: 'Simulated payments and costs. Most of the gain comes from online learning, and with recurring drift it cost 7 % more than the frozen model.',
     repo: `${GH}/SentiNel`,
     demo: 'https://sunildhakad01.github.io/SentiNel/',
-    rank: 4,
+    rank: 5,
     tier: 'supporting',
     caseStudy: false,
   },
@@ -257,7 +294,7 @@ export const projects: Project[] = [
     caveat: 'The gain comes from 2024; in 2025 the baseline had slightly lower RMSE. Data ends in December 2025.',
     repo: `${GH}/EpiSense`,
     demo: 'https://sunildhakad01-episense-app-q7mhup.streamlit.app/',
-    rank: 5,
+    rank: 6,
     tier: 'supporting',
     caseStudy: false,
   },
@@ -285,7 +322,7 @@ export const projects: Project[] = [
     tags: ['Python', 'FastAPI', 'pandas', 'Options analytics', 'Walk-forward tests'],
     caveat: 'No returns are claimed; live order placement is off by default.',
     repo: `${GH}/Dhakad-trading`,
-    rank: 6,
+    rank: 7,
     tier: 'supporting',
     caseStudy: false,
   },
@@ -307,7 +344,7 @@ export const projects: Project[] = [
     tags: ['Three.js', 'WebGL 2', 'JavaScript', 'Vite'],
     repo: `${GH}/Somato3D`,
     demo: 'https://sunildhakad01.github.io/Somato3D/',
-    rank: 7,
+    rank: 8,
     tier: 'range',
     caseStudy: false,
   },
@@ -329,7 +366,7 @@ export const projects: Project[] = [
     caveat: 'In the current code, prices and forecasts are generated with Math.random() — illustrative only, not predictions.',
     repo: `${GH}/StockGyan--Stock-price-prediction-using-ML`,
     demo: 'https://sunildhakad01.github.io/StockGyan--Stock-price-prediction-using-ML/',
-    rank: 8,
+    rank: 9,
     tier: 'range',
     caseStudy: false,
   },
