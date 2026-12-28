@@ -59,6 +59,7 @@ export interface Project {
   demo?: string;
   /** rank in the curated default view; lower is first. Projects without a rank are not shown by default. */
   rank?: number;
+  /** 'flagship' is a homepage card with a case study (keep to five); the rest sit under “More projects & explorations”. */
   tier: 'flagship' | 'supporting' | 'range';
   caseStudy: boolean;
   diagram?: DiagramLayer[];

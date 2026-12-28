@@ -93,25 +93,31 @@ The two IEEE titles match their DOIs as listed in ORCID. They were not opened on
 
 ## 8. Projects (from the repository audit)
 
-| Rank | Project | Home slot | Why here |
+Reviewed 28 December 2026 against the repositories. Five flagships get a homepage card and a case study; everything else sits under "More projects & explorations" on the homepage and in the archive. The GitHub profile README uses the same names, order and split.
+
+| Rank | Project | Level | Why here |
 |---|---|---|---|
 | 1 | Seva Setu | Lead flagship | Agentic AI, live deployment, 31/31 scenarios and 159/159 checks: the strongest verified result on a running system |
 | 2 | MediVault | Flagship | Deepest engineering. Kept proportionate: technical framing only, no company content |
-| 3 | Image captioning | Flagship | The clearest end-to-end deep-learning work |
-| 4 | SentiNel | Archive | Online learning under concept drift, with a reproducible benchmark (`docs/technical_report.md`) and a live demo. The card says payments and costs are simulated, and that recurring drift costs 7 % more |
-| 5 | EpiSense | Archive | Forecasting with a measured gain over a baseline (`results/metrics.csv`) and a live demo. The card says the gain comes from 2024 and that data ends in December 2025 |
-| 6 | Dhakad Pro Trading | Archive + Markets | Quant tooling. No returns claimed |
-| 7 | Somato3D | Archive | Range: WebGL, health education |
-| 8 | StockGyan AI | Archive + Markets | **Labelled as an interface prototype.** Its README claims ML forecasts, but the code generates prices and forecasts with `Math.random()` (`src/data/stocks.ts`) |
+| 3 | latentAlpha | Flagship | Leakage-controlled quantitative ML with a holdout opened once, 816 tests, and tables that reproduce with one command. The result is negative and is stated first. Any page that shows its returns must carry the survivorship warning from its `docs/DATA_SOURCES.md` |
+| 4 | PharMatrix | Flagship | Graph neural network running in the browser, with the shortcuts behind the headline score measured |
+| 5 | SentiNel | Flagship | Online learning under concept drift, 280-run benchmark and an ablation. The card says payments and costs are simulated, and that recurring drift costs 7 % more |
+| 6 | EpiSense | More | Forecasting with a measured gain over a baseline (`results/metrics.csv`) and a live demo. The gain comes from 2024 and data ends in December 2025 |
+| 7 | Image captioning | More, keeps its case study | Complete deep-learning loop, but a classic architecture without attention, and its BLEU table is not backed by a committed output file |
+| 8 | Dhakad Pro Trading | More + Markets | Quant tooling. No returns claimed |
+| 9 | Somato3D | More | Range: WebGL, health education |
+| 10 | StockGyan AI | More + Markets | **Labelled as an interface prototype.** Its README claims ML forecasts, but the code generates prices and forecasts with `Math.random()` (`src/data/stocks.ts`) |
 | — | AI-Vaidya | — | Not a separate repository. It is `services/ai-vaidya` inside MediVault, so it is covered there |
 
-Not shown: eshare-grid-connect and sun-spark-trade (template placeholder READMEs), MediVault-old (archived predecessor), BHR-001, miva, nextjs-boilerplate, LoginSystemProject (empty).
+Commit counts in the case studies (28 December 2026, GitHub API): latentAlpha 47 of 49 commits authored by Claude; PharMatrix 29 of 31 credit it as co-author; SentiNel 22 of 22 authored by it.
+
+Not shown: eshare-grid-connect and sun-spark-trade (template placeholder READMEs, hard-coded data), MediVault-old (archived predecessor), BHR-001, miva (early phase, proprietary licence, demo not answering on 28 December 2026), nextjs-boilerplate, LoginSystemProject (empty).
 
 ## 9. Skills in the brief that have no evidence yet
 
 The atlas lists only skills backed by a project, paper, course or role. These are held back until there is something to point to:
 
-scikit-learn (listed in a requirements file but never imported), NLP as a separate skill, Java, C++, Express, MySQL, MongoDB, Power BI, Microsoft Excel, data governance.
+NLP as a separate skill, Java, C++, Express, MySQL, MongoDB, Power BI, Microsoft Excel, data governance.
 
 Send a project, course or certificate for any of these and they go back in.
 

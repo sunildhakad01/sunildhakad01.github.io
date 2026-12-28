@@ -1,6 +1,7 @@
 ---
 import { markets } from '../data/life';
 import { byId } from '../data/projects';
+import { projectHref } from '../lib/site';
 
 // Illustrative candles from a fixed-seed random walk — a shape, not market data. Labelled as such.
 let seed = 7;
@@ -23,7 +24,7 @@ const ma = candles.map((_, i) => {
   const w = candles.slice(Math.max(0, i - 4), i + 1);
   return `${i ? 'L' : 'M'}${x(i) + 4} ${y(w.reduce((s, k) => s + k.c, 0) / w.length)}`;
 }).join(' ');
-const tools = ['dhakad-trading', 'stockgyan'].map(byId);
+const tools = ['latentalpha', 'dhakad-trading', 'stockgyan'].map(byId);
 ---
 
 <section id="markets" class="section tint" aria-labelledby="markets-title">
@@ -56,7 +57,7 @@ const tools = ['dhakad-trading', 'stockgyan'].map(byId);
         <h3>Interests</h3>
         <ul class="tags">{markets.interests.map((m) => <li>{m}</li>)}</ul>
         <h3>Tools I have built</h3>
-        <ul class="tools">{tools.map((t) => <li><a href={t.repo}>{t.title}</a> — {t.oneLiner}</li>)}</ul>
+        <ul class="tools">{tools.map((t) => <li><a href={projectHref(t)}>{t.title}</a> — {t.oneLiner}</li>)}</ul>
       </div>
       <div>
         <h3>Rules I hold myself to</h3>

@@ -1,12 +1,16 @@
 ---
-import { projects } from '../data/projects';
+import { flagships, explorations } from '../data/projects';
 import { profile } from '../data/profile';
-import { hasResume } from '../lib/site';
+import { hasResume, projectHref } from '../lib/site';
 
-type Item = { label: string; hint: string; href?: string; action?: string };
+/** `keywords` are searched but not shown, so “LightGBM” or “fraud” finds the project behind it. */
+type Item = { label: string; hint: string; href?: string; action?: string; keywords?: string };
+const words = (p: (typeof flagships)[number]) => [p.domain, p.kicker, p.oneLiner, ...p.tags, ...p.stack].join(' ');
 const items: Item[] = [
   { label: 'Project archive', hint: 'Page', href: '/work/' },
-  ...projects.filter((p) => p.caseStudy).map((p) => ({ label: p.title, hint: 'Case study', href: `/work/${p.id}/` })),
+  ...flagships.map((p) => ({ label: p.title, hint: 'Flagship · case study', href: projectHref(p), keywords: words(p) })),
+  { label: 'More projects & explorations', hint: 'Section', href: '/work/#more' },
+  ...explorations.map((p) => ({ label: p.title, hint: p.caseStudy ? 'Case study' : 'Project · GitHub', href: projectHref(p), keywords: words(p) })),
   { label: 'Research & publications', hint: 'Page', href: '/research/' },
   { label: 'Journey — education, experience, recognition', hint: 'Page', href: '/journey/' },
   { label: 'Certifications', hint: 'Section', href: '/journey/#certifications' },
@@ -40,7 +44,7 @@ const items: Item[] = [
     />
     <ul id="palette-list" role="listbox" aria-label="Results">
       {items.map((it, i) => (
-        <li role="option" id={`pal-${i}`} data-href={it.href} data-action={it.action} aria-selected="false">
+        <li role="option" id={`pal-${i}`} data-href={it.href} data-action={it.action} data-keywords={it.keywords?.toLowerCase()} aria-selected="false">
           <span>{it.label}</span><span class="hint">{it.hint}</span>
         </li>
       ))}
@@ -69,7 +73,7 @@ const items: Item[] = [
   };
   const filter = () => {
     const q = input.value.trim().toLowerCase();
-    options.forEach((o) => (o.hidden = !!q && !o.textContent!.toLowerCase().includes(q)));
+    options.forEach((o) => (o.hidden = !!q && !`${o.textContent!.toLowerCase()} ${o.dataset.keywords ?? ''}`.includes(q)));
     empty.hidden = visible().length > 0;
     setActive(0);
   };

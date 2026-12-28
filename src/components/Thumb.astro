@@ -36,6 +36,26 @@ const { id, label } = Astro.props;
       <text x="230" y="134" class="t" text-anchor="middle">w₁ → w₂ → … → wₙ</text>
     </g>
   )}
+  {id === 'latentalpha' && (
+    <g>
+      <path class="grid" d="M30 40 H290 M30 90 H290 M30 140 H290" />
+      {[0, 1, 2, 3].map((i) => <g><path class="s" d={`M30 ${46 + i * 14} H${90 + i * 28}`} /><path class="a" d={`M${100 + i * 28} ${46 + i * 14} H${124 + i * 28}`} /></g>)}
+      <path class="s" d="M30 138 L56 131 L84 134 L112 122 L140 126 L168 113 L196 117 L214 106" />
+      <path class="a dash" d="M222 106 L244 112 L266 104 L290 110" />
+      <path class="wall" d="M218 30 V150" /><text x="224" y="160" class="t">holdout, once</text>
+    </g>
+  )}
+  {id === 'pharmatrix' && (
+    <g>
+      <path class="s" d="M70 52 L128 40 L170 84 L112 104 Z M70 52 L112 104 M128 40 L112 104 M112 104 L76 140 M170 84 L156 136 L112 104 M76 140 L156 136" />
+      <path class="a dash" d="M170 84 L252 60 M156 136 L252 60" />
+      {[[70, 52], [128, 40], [112, 104], [76, 140]].map(([x, y]) => <circle class="s hollow" cx={x} cy={y} r="8" />)}
+      {[[170, 84], [156, 136]].map(([x, y]) => <g><circle class="hollow" cx={x} cy={y} r="11" /><circle class="a fill" cx={x} cy={y} r="11" /></g>)}
+      <circle class="hollow" cx="252" cy="60" r="17" /><circle class="a" cx="252" cy="60" r="17" />
+      <text x="252" y="64" class="t" text-anchor="middle">p?</text>
+      <text x="252" y="112" class="t" text-anchor="middle">in the browser</text>
+    </g>
+  )}
   {id === 'sentinel' && (
     <g>
       <path class="grid" d="M30 40 H290 M30 90 H290 M30 140 H290" />

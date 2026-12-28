@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
-import { curated } from '../data/projects';
+import { flagships, explorations } from '../data/projects';
 import { publications } from '../data/research';
 import { education, experience, recognition, certifications } from '../data/life';
 import { hasResume, projectHref } from '../lib/site';
@@ -10,11 +10,11 @@ import { Picture } from 'astro:assets';
 import headshot from '../assets/headshot.jpg';
 
 const skills = [
-  ['AI & ML', 'Python, PyTorch, XGBoost, deep learning (CNN/RNN), online learning and drift detection, computer vision, model evaluation (BLEU, recall@k, held-out sensitivity)'],
+  ['AI & ML', 'Python, PyTorch, scikit-learn, XGBoost, LightGBM, deep learning (CNN/RNN), graph neural networks, online learning and drift detection, computer vision, model evaluation (BLEU, recall@k, held-out sensitivity)'],
   ['Generative & agentic AI', 'RAG (hybrid retrieval, reranking), embeddings, MCP servers, tool use, LLM safety guards, agent evaluations'],
-  ['Data science', 'pandas, NumPy, time-series and backtesting, R and business intelligence (NPTEL)'],
+  ['Data science', 'pandas, NumPy, Polars, DuckDB, time-series and backtesting, statistical inference, R and business intelligence (NPTEL)'],
   ['Software', 'TypeScript/Node.js, React/Next.js, Python (FastAPI, Flask), OAuth & sessions, queues and workers'],
-  ['Infrastructure', 'PostgreSQL (row-level security), Valkey, Docker, Caddy, GCP, Playwright, k6, Prometheus/Grafana'],
+  ['Infrastructure', 'PostgreSQL (row-level security), Valkey, Docker, Caddy, GCP, GitHub Actions, Playwright, k6, Prometheus/Grafana'],
 ];
 const pubs = shown(publications);
 ---
@@ -42,7 +42,7 @@ const pubs = shown(publications);
     <section>
       <h2>Strongest work</h2>
       <ol class="work">
-        {curated.slice(0, 4).map((p) => (
+        {flagships.map((p) => (
           <li>
             <h3><a href={projectHref(p)}>{p.title}</a> <span class="k">— {p.domain}</span></h3>
             <p>{p.oneLiner}</p>
@@ -51,6 +51,7 @@ const pubs = shown(publications);
           </li>
         ))}
       </ol>
+      <p class="st">Also: {explorations.map((p, i) => <>{i > 0 && ', '}<a href={projectHref(p)}>{p.title}</a></>)}.</p>
     </section>
 
     <section>

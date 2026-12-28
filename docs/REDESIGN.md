@@ -157,7 +157,7 @@ PUBLIC_SHOW_PENDING=1 npm run build && npx astro preview
 |---|---|
 | Portrait | Put the photo at `src/assets/portrait.jpg` (or .png/.webp). Adjust `focus` in `src/components/Portrait.astro` to move the crop. AVIF/WebP at 360–960 px are generated at build time |
 | Resume | Put the PDF at `public/resume.pdf`. Every "Download resume" button appears automatically |
-| Projects | `src/data/projects.ts`: `rank` sets the order; `tier: 'flagship'` puts it on the homepage. Case studies are `src/content/work/{id}.md` |
+| Projects | `src/data/projects.ts`: `rank` sets the order; `tier: 'flagship'` gives it a homepage card (keep to five, each with a case study); any other tier lists it under “More projects & explorations”. Add a drawing in `src/components/Thumb.astro` for a new flagship. Case studies are `src/content/work/{id}.md` |
 | Publications | `src/data/research.ts`. Set `verify: 'verified'` only once the DOI or official link resolves to that title. `status` must be the real one |
 | Education, recognition, certifications, experience, leadership, writing samples | `src/data/life.ts`. Use `verify: 'confirm'` or `pending: ['field']` for anything not yet checked |
 | Skills | `src/data/expertise.ts`. Every skill needs at least one target |

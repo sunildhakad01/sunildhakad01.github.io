@@ -1,9 +1,8 @@
 ---
-import { curated } from '../data/projects';
+import { flagships, explorations } from '../data/projects';
 import ProjectCard from './ProjectCard.astro';
+import MoreProjects from './MoreProjects.astro';
 
-const flagships = curated.filter((p) => p.tier === 'flagship');
-const rest = curated.filter((p) => p.tier !== 'flagship');
 const [lead, ...others] = flagships;
 ---
 
@@ -12,26 +11,42 @@ const [lead, ...others] = flagships;
     <div class="section-head">
       <p class="label">Selected work</p>
       <h2 id="work-title">Built, measured, written up.</h2>
-      <p class="lede">Three projects in depth, more in the archive. Each case study has the numbers, the sources and what did not work.</p>
+      <p class="lede">Five projects in depth. Each case study has the numbers, the sources and what did not work.</p>
     </div>
 
     <ProjectCard p={lead} size="lead" />
     <div class="pair">{others.map((p) => <ProjectCard p={p} />)}</div>
 
-    <div class="more">
-      <p class="label">Also in the archive</p>
-      <ul>{rest.map((p) => <li><a href={p.caseStudy ? `/work/${p.id}/` : p.repo}>{p.title}</a> <span>{p.domain}</span></li>)}</ul>
-      <a class="btn" href="/work/">Full project archive <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
+    <details class="more" id="more-projects">
+      <summary>
+        <span class="mt">More projects &amp; explorations</span>
+        <span class="names">{explorations.map((p) => p.title).join(' · ')}</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="inner">
+        <MoreProjects items={explorations} />
+      </div>
+    </details>
+    <p class="all"><a class="btn" href="/work/">Explore all projects <span class="arrow" aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
 <style>
   .pair { display: grid; gap: 2.5rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
-  @media (min-width: 48rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .more { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--line-strong); display: grid; gap: 1rem; }
-  @media (min-width: 52rem) { .more { grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: baseline; gap: 2rem; } }
-  .more ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
-  .more li a { font-weight: 600; }
-  .more li span { color: var(--ink-3); font-size: 0.875rem; margin-left: 0.35rem; }
+  @media (min-width: 48rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.25rem 2.5rem; } }
+  .more { margin-top: clamp(2.5rem, 6vw, 4rem); border-block: 1px solid var(--line-strong); }
+  summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; align-items: center; padding: 1.25rem 0.25rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .mt { font: 400 var(--step-1) var(--font-display); }
+  .names { grid-column: 1; font-size: 0.875rem; color: var(--ink-3); }
+  .chev { grid-column: 2; grid-row: 1 / span 2; width: 0.6rem; height: 0.6rem; margin-right: 0.35rem; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg); transition: transform var(--dur-1); }
+  @media (min-width: 60rem) {
+    summary { grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; }
+    .names { grid-column: 2; text-align: right; }
+    .chev { grid-column: 3; grid-row: 1; align-self: center; }
+  }
+  details[open] .chev { transform: rotate(225deg); }
+  summary:hover .mt { color: var(--accent); }
+  .inner { padding: 0 0.25rem 1rem; }
+  .all { margin: 1.75rem 0 0; }
 </style>

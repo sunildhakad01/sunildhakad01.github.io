@@ -1,0 +1,37 @@
+---
+import type { Project } from '../data/types';
+import { projectHref } from '../lib/site';
+
+/** Compact entries for everything below the flagships: name, area, one line, links. */
+interface Props { items: Project[]; headingLevel?: 'h3' | 'h4' }
+const { items, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+
+<ul class="more-grid">
+  {items.map((p) => (
+    <li class="mini" data-cats={p.categories.join(' ')}>
+      <p class="domain">{p.domain}</p>
+      <H class="t"><a href={projectHref(p)}>{p.title}</a></H>
+      <p class="one">{p.oneLiner}</p>
+      <p class="links">
+        {p.caseStudy && <a href={`/work/${p.id}/`}>Case study<span class="sr-only"> for {p.title}</span></a>}
+        {p.demo && <a href={p.demo}>Live demo<span class="sr-only"> of {p.title}</span></a>}
+        <a href={p.repo}>GitHub<span class="sr-only"> repository for {p.title}</span></a>
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .more-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 2.5rem; }
+  @media (min-width: 42rem) { .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 68rem) { .more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mini { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .mini[hidden] { display: none; }
+  .domain { font: 600 0.6875rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.35rem; }
+  .t { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); margin: 0 0 0.35rem; }
+  .t a { text-decoration: none; }
+  .one { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 0.6rem; max-width: 48ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.875rem; margin: 0; }
+</style>

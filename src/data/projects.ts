@@ -6,6 +6,7 @@ const SS = `${GH}/sewasetu-assistant/blob/main`;
 const IC = `${GH}/Automatic_image_captioning_project_CNN_LSTM/blob/main`;
 const SN = `${GH}/SentiNel/blob/main`;
 const PM = `${GH}/PharMatrix/blob/main`;
+const LA = `${GH}/LatentAlpha/blob/main`;
 
 /**
  * Curated, not chronological. Order and selection come from the weighted scoring in the audit report.
@@ -16,7 +17,7 @@ export const projects: Project[] = [
     id: 'medivault',
     title: 'MediVault',
     kicker: 'Health records · Retrieval-augmented AI · Secure platform',
-    oneLiner: 'A consent-driven healthcare platform integrating intelligent information retrieval, secure medical record management and healthcare workflow automation.',
+    oneLiner: 'Patient-controlled health records with AI-Vaidya, a consent-aware clinical retrieval assistant.',
     problem:
       "A patient's history in India is spread across paper prescriptions, lab reports and hospital files that rarely travel with them. Doctors in small clinics treat with part of the picture, which leads to repeated tests and missed drug interactions.",
     built:
@@ -41,7 +42,7 @@ export const projects: Project[] = [
     domain: 'Healthcare · Retrieval-augmented AI',
     tags: ['Python', 'PostgreSQL', 'React', 'Node.js', 'RAG'],
     result: '12 of 13 lab-validation items met, on synthetic data',
-    caveat: 'Includes AI-Vaidya, its clinical retrieval assistant. The earlier blockchain version is archived.',
+    caveat: 'A lab-validated prototype, not production-ready. The earlier blockchain version is archived.',
     repo: `${GH}/MediVault-AI-Integrated-health`,
     rank: 2,
     tier: 'flagship',
@@ -192,9 +193,87 @@ export const projects: Project[] = [
     tags: ['PyTorch', 'DenseNet201', 'BiLSTM', 'Beam search', 'BLEU'],
     result: 'Best validation loss 3.27 (epoch 14 of 50)',
     repo: `${GH}/Automatic_image_captioning_project_CNN_LSTM`,
+    rank: 7,
+    tier: 'supporting',
+    caseStudy: true,
+  },
+  {
+    id: 'latentalpha',
+    title: 'latentAlpha',
+    kicker: 'Quantitative research · Financial machine learning · Evolutionary search',
+    oneLiner: 'A reproducible research engine that tests whether factors, machine learning or evolved formulas can rank US stocks well enough to survive costs.',
+    problem:
+      'Backtests are easy to flatter: future data leaks in, failed attempts go uncounted, and the final test gets looked at more than once. A good-looking result then says little.',
+    built:
+      'A pipeline from 14.9 million daily price rows to 60 factors, ridge, Elastic Net and LightGBM models, a DEAP search over symbolic formulas and a cost-aware backtest, with rules fixed in advance and a final holdout opened once. A nine-page Streamlit terminal shows the published totals.',
+    why: 'It is built so that it could fail, and it did: no reliable advantage was found. The method and the count of attempts are what make that answer worth reading.',
+    complexity: [
+      'Every one of the 60 factors is tested by changing later prices and checking that earlier values do not move',
+      'Walk-forward validation with a gap for unfinished returns; no shuffled splits',
+      'Evolved formulas run in an interpreter with a fixed list of operators; nothing is executed as code',
+      'Newey–West errors, block bootstrap, false-discovery control, probability of overfitting and deflated Sharpe ratio',
+      'Controls on invented markets: planted effects are found, and noise stays noise',
+    ],
+    stack: ['Python 3.11', 'Polars', 'DuckDB · Parquet', 'LightGBM', 'scikit-learn', 'DEAP', 'Optuna', 'CVXPY', 'SHAP', 'Statsmodels', 'Streamlit · Plotly', 'uv', 'GitHub Actions'],
+    categories: ['ai-ml', 'data', 'quant', 'research'],
+    evidence: [
+      { value: '0 / 60', label: 'factors passed the test fixed in advance, in development and in the holdout', source: { text: 'EXPERIMENT_RESULTS.md', href: `${LA}/docs/EXPERIMENT_RESULTS.md` } },
+      { value: '18,702', label: 'attempts on real returns, all counted, including 16,505 the first reports had left out', source: { text: 'EXPERIMENT_RESULTS.md', href: `${LA}/docs/EXPERIMENT_RESULTS.md` } },
+      { value: '13 / 13', label: 'result tables rebuilt identically from a fresh copy with one command', source: { text: 'ACCEPTANCE_REPORT.md', href: `${LA}/docs/ACCEPTANCE_REPORT.md` } },
+      { value: '816', label: 'automated tests passing, with 91 % coverage', source: { text: 'ACCEPTANCE_REPORT.md', href: `${LA}/docs/ACCEPTANCE_REPORT.md` } },
+    ],
+    status: 'Version 1.0.0 · research project, not a trading system',
+    domain: 'Quantitative finance · Machine learning',
+    tags: ['Python', 'LightGBM', 'DEAP', 'Polars', 'Walk-forward tests'],
+    result: '13 of 13 result tables reproduce, and the answer is no: 0 of 60 factors passed',
+    caveat: 'No reliable advantage was found. The data holds only securities still trading in 2017, so results carry survivorship bias and are not achievable returns.',
+    repo: `${GH}/LatentAlpha`,
+    demo: 'https://latentalpha.streamlit.app/',
     rank: 3,
     tier: 'flagship',
     caseStudy: true,
+    diagram: [
+      {
+        id: 'data',
+        name: 'Data',
+        summary: 'Downloaded, fixed by checksum, and never republished.',
+        nodes: [
+          { label: 'Checked panel', detail: '14.9 million daily rows of 7,163 US securities, 1962 to 2017. 271 rows failed the checks and were set aside.' },
+          { label: 'Universe', detail: 'The 200 most traded stocks, chosen again every 63 sessions from earlier data only.' },
+          { label: 'Holdout guard', detail: 'Development commands never load holdout prices. The holdout command ran once and refuses to run again.' },
+        ],
+      },
+      {
+        id: 'signals',
+        name: 'Signals',
+        summary: 'Three ways to rank stocks, compared under the same windows.',
+        nodes: [
+          { label: '60 factors', detail: 'From price and volume, each with a formula, a reason and an expected direction.' },
+          { label: 'Models', detail: 'Ridge, Elastic Net, LightGBM regression and LambdaRank, tuned with Optuna, against simple scores.' },
+          { label: 'Symbolic search', detail: 'DEAP evolves formulas from 19 factors; 2,060 were tried in the main search.' },
+        ],
+      },
+      {
+        id: 'evaluation',
+        name: 'Evaluation',
+        summary: 'Decide at the close, trade at the next open, pay costs.',
+        nodes: [
+          { label: 'Portfolios', detail: 'Simple weights and constrained optimisation with CVXPY, valued daily after costs.' },
+          { label: 'Statistics', detail: 'Newey–West errors, block bootstrap, false-discovery control, probability of overfitting, deflated Sharpe ratio.' },
+          { label: 'Attribution', detail: 'Six risk factors separate a new effect from known risk.' },
+        ],
+      },
+      {
+        id: 'publication',
+        name: 'Publication',
+        summary: 'Only reviewed totals leave the research side.',
+        nodes: [
+          { label: 'Artifacts', detail: 'Aggregate tables and model reports. No raw or per-security market data.' },
+          { label: 'Streamlit terminal', detail: 'Nine pages that read the published totals and never import the research package.' },
+          { label: 'GitHub Actions', detail: 'Tests, a full research run compared with the published tables, and a checksummed release.' },
+        ],
+      },
+    ],
   },
   {
     id: 'pharmatrix',
@@ -229,8 +308,50 @@ export const projects: Project[] = [
     repo: `${GH}/PharMatrix`,
     demo: 'https://sunildhakad01.github.io/PharMatrix/',
     rank: 4,
-    tier: 'supporting',
-    caseStudy: false,
+    tier: 'flagship',
+    caseStudy: true,
+    diagram: [
+      {
+        id: 'data',
+        name: 'Graph and labels',
+        summary: 'Only the part of the graph that may be redistributed is used.',
+        nodes: [
+          { label: 'Hetionet v1.0', detail: '47,031 nodes and 2,250,197 edges. An edge is kept only if it and both of its endpoints carry a redistributable licence: 1,162,248 edges, 51.7 %.' },
+          { label: 'DrugCentral labels', detail: 'Class-level interaction rules expanded to 16,864 pairs over 833 drugs. 40.5 % are confirmed by curated pairs.' },
+          { label: 'RDKit features', detail: 'Molecular features from InChI strings; all 1,552 compounds parse.' },
+        ],
+      },
+      {
+        id: 'protocol',
+        name: 'Protocol',
+        summary: 'Two splits, two negative samplers and three seeds, the same for every model.',
+        nodes: [
+          { label: 'Splits', detail: 'Random-pair and drug-disjoint. Pairs are put in a fixed order first, so A–B and B–A cannot land in different folds.' },
+          { label: 'Degree-aware negatives', detail: 'Match how often each drug appears among the positives, which removes most of the popularity shortcut.' },
+          { label: 'Baselines', detail: 'Degree only, molecular similarity, logistic regression, random forest, gradient boosting and a small MLP.' },
+        ],
+      },
+      {
+        id: 'model',
+        name: 'Model',
+        summary: 'A relational graph network with a symmetric decoder, written directly in PyTorch.',
+        nodes: [
+          { label: 'R-GCN encoder', detail: 'Basis decomposition across relations; messages are averaged, so a hub does not win on connection count alone.' },
+          { label: 'Pair decoder', detail: 'Scores the product and absolute difference of two embeddings, so the order of the drugs cannot matter.' },
+          { label: 'Export', detail: '55,105 parameters to ONNX. The export stops if Python and the browser disagree by more than 1e-05.' },
+        ],
+      },
+      {
+        id: 'browser',
+        name: 'Browser',
+        summary: 'A static site with no inference server.',
+        nodes: [
+          { label: 'ONNX Runtime Web', detail: 'Runs the trained decoder on precomputed drug embeddings, on the visitor’s device.' },
+          { label: 'Base-rate correction', detail: 'Every score is shown with its meaning at the observed 4.87 % rate: 0.90 becomes about one in three.' },
+          { label: 'Graph evidence', detail: 'Shared genes, pathways and side effects, labelled as checkable biology and not as the model’s reason.' },
+        ],
+      },
+    ],
   },
   {
     id: 'sentinel',
@@ -253,6 +374,8 @@ export const projects: Project[] = [
     evidence: [
       { value: '0.434', label: 'PR-AUC after sudden drift, against 0.093 for a frozen XGBoost model', source: { text: 'technical_report.md', href: `${SN}/docs/technical_report.md` } },
       { value: '−19 %', label: 'simulated cost after sudden drift, against the frozen model', source: { text: 'technical_report.md', href: `${SN}/docs/technical_report.md` } },
+      { value: '280', label: 'benchmark runs: eight systems, seven scenarios, five held-out seeds', source: { text: 'technical_report.md', href: `${SN}/docs/technical_report.md` } },
+      { value: '+7 %', label: 'simulated cost under recurring drift: here the frozen model was cheaper', source: { text: 'technical_report.md', href: `${SN}/docs/technical_report.md` } },
     ],
     status: 'Live demo · research prototype on simulated payments',
     domain: 'Fraud detection · Online learning',
@@ -262,8 +385,50 @@ export const projects: Project[] = [
     repo: `${GH}/SentiNel`,
     demo: 'https://sunildhakad01.github.io/SentiNel/',
     rank: 5,
-    tier: 'supporting',
-    caseStudy: false,
+    tier: 'flagship',
+    caseStudy: true,
+    diagram: [
+      {
+        id: 'stream',
+        name: 'Stream',
+        summary: 'Payments arrive in order; their labels arrive later.',
+        nodes: [
+          { label: 'Simulator', detail: 'Payments with controlled drift, about 2 % fraud, and legitimate lookalikes of every fraud pattern.' },
+          { label: 'Features', detail: 'Twenty point-in-time features from earlier events only, in bounded memory.' },
+          { label: 'Label scheduler', detail: 'Verified labels arrive after a random delay, six hours on average. Corrections and duplicates are handled.' },
+        ],
+      },
+      {
+        id: 'models',
+        name: 'Models',
+        summary: 'A batch champion and two online learners, blended.',
+        nodes: [
+          { label: 'XGBoost champion', detail: 'Tuned with Optuna and calibrated on later data.' },
+          { label: 'Online learners', detail: 'An Adaptive Random Forest and a logistic regression that learn from every label.' },
+          { label: 'Blend', detail: 'Log-odds weighted by recent class-balanced loss, then calibrated. Thresholds are tuned again every 1,000 labels, on past data only.' },
+        ],
+      },
+      {
+        id: 'adapt',
+        name: 'Adaptation',
+        summary: 'An alarm is not an event, and a new model is not a better one.',
+        nodes: [
+          { label: 'Drift detectors', detail: 'Errors on fraud and on legitimate payments are watched separately. A second statistical test must confirm each alarm.' },
+          { label: 'Challenger', detail: 'Trained on recent labels and compared on held-out labels neither model has seen.' },
+          { label: 'Promotion gate', detail: 'At least 12 frauds in the holdout, PR-AUC higher by 0.02, and simulated cost at most 1.05 times the champion’s.' },
+        ],
+      },
+      {
+        id: 'runtime',
+        name: 'Runtime',
+        summary: 'One Python package runs unchanged in three places.',
+        nodes: [
+          { label: 'Browser', detail: 'Pyodide in a Web Worker: the public demo needs no server.' },
+          { label: 'API (optional)', detail: 'FastAPI and PostgreSQL with one deliberate writer. Not deployed yet.' },
+          { label: 'GitHub Actions', detail: 'Tests, benchmark and retraining. A person reviews every new champion before it is merged.' },
+        ],
+      },
+    ],
   },
   {
     id: 'episense',
@@ -322,7 +487,7 @@ export const projects: Project[] = [
     tags: ['Python', 'FastAPI', 'pandas', 'Options analytics', 'Walk-forward tests'],
     caveat: 'No returns are claimed; live order placement is off by default.',
     repo: `${GH}/Dhakad-trading`,
-    rank: 7,
+    rank: 8,
     tier: 'supporting',
     caseStudy: false,
   },
@@ -344,7 +509,7 @@ export const projects: Project[] = [
     tags: ['Three.js', 'WebGL 2', 'JavaScript', 'Vite'],
     repo: `${GH}/Somato3D`,
     demo: 'https://sunildhakad01.github.io/Somato3D/',
-    rank: 8,
+    rank: 9,
     tier: 'range',
     caseStudy: false,
   },
@@ -366,7 +531,7 @@ export const projects: Project[] = [
     caveat: 'In the current code, prices and forecasts are generated with Math.random() — illustrative only, not predictions.',
     repo: `${GH}/StockGyan--Stock-price-prediction-using-ML`,
     demo: 'https://sunildhakad01.github.io/StockGyan--Stock-price-prediction-using-ML/',
-    rank: 9,
+    rank: 10,
     tier: 'range',
     caseStudy: false,
   },
@@ -379,3 +544,7 @@ export const byId = (id: string) => {
 };
 
 export const curated = projects.filter((p) => p.rank !== undefined).sort((a, b) => a.rank! - b.rank!);
+
+/** The two levels every page, the search and the profile README share. */
+export const flagships = curated.filter((p) => p.tier === 'flagship');
+export const explorations = curated.filter((p) => p.tier !== 'flagship');
